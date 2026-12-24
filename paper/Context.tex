@@ -1,0 +1,26 @@
+\pagehead{C.1}{Prior work on counting and edits}
+\sub{Kernels and solutions}
+An ordinary solution is independent and dominant. It is therefore a kernel in the digraph with every arc reversed. Harminc [12] prescribes arbitrary nonnegative numbers of kernels and solutions in strongly connected digraphs without opposite arcs. Harminc and Sot\'ak [13, Proposition 2, p.~239] exhibit nested families. For $1\le k\le s$, their sets $\{t_i,u_i\}$ are kernels for $1\le i\le k$ and solutions for $1\le i\le s$. Their construction uses $2s+2$ vertices.
+
+Here the arc endpoints and orientations stay fixed. One arc changes colour, one ordered pair disappears from the path relation, and both vertex and arc counts grow logarithmically in the initial count. The family identity keeps all surviving sets on exactly the same vertices. These are the joint restrictions in Theorems 13 and 16. Priority for the combination remains open.
+
+\sub{Stable extensions}
+Reverse the reachability relation and interpret its arcs as attacks. Kernels become stable extensions. The transfer to the old family for a post-edit kernel omitting $p$ is an instance of [15, Lemma 1]. The triangle eliminates replacements containing $p$. Fichte, Hecher and Meier [16] already use a parsimonious reduction for counting stable extensions containing a designated argument. Section 14 imposes the recolouring, relation difference and legal-path cap on the concrete hosts.
+
+\sub{Additional sources}
+{\small
+[12] M. Harminc. \href{https://actamath.savbb.sk/pdf/acta0602.pdf}{Kernel and solution numbers of digraphs}. \emph{Acta Univ. M. Belii Math.} 6 (1998), 15--20.
+
+[13] M. Harminc and R. Sot\'ak. \href{https://bibliotekanauki.pl/articles/744158.pdf\#page=3}{A note on kernels and solutions in digraphs}. \emph{Discuss. Math. Graph Theory} 19 (1999), 237--240.
+
+[14] J. W. Moon and L. Moser. On cliques in graphs. \emph{Israel J. Math.} 3 (1965), 23--28. Apply the clique bound to the complement. Section 12.1 proves the required inequality.
+
+[15] L. Amgoud and S. Vesic. Dung's semantics satisfy attack removal monotonicity. \href{https://arxiv.org/abs/2007.04221}{arXiv:2007.04221}, Lemma 1.
+
+[16] J. K. Fichte, M. Hecher and A. Meier. Counting complexity for reasoning in abstract argumentation. \href{https://arxiv.org/abs/1811.11501}{arXiv:1811.11501}, Lemma 3 and Theorem 4.
+
+[17] L. G. Valiant. The complexity of enumeration and reliability problems. \emph{SIAM J. Comput.} 8 (1979), 410--421. For the count-preserving verifier encoding see Section 14.
+}
+
+\sub{Development of the new results}
+AI-assisted reviews supplied the two-vertex selector, family identity, compact construction, structural refinements, pattern classification and short-path counting argument for gaps. Revision 4 integrates these with the comparator construction and extends the counting argument to the other positive cases of Theorem 16. Human review of these proofs remains open.

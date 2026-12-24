@@ -1,0 +1,64 @@
+Checking test.py
+1 colour patterns {'Y': 1, 'N': 1, 'L': 0, 'S': 0, 'R': 0}
+2 colour patterns {'Y': 4, 'N': 9, 'L': 3, 'S': 0, 'R': 0}
+3 colour patterns {'Y': 10, 'N': 209, 'L': 252, 'S': 27, 'R': 14}
+4 colour patterns {'Y': 22, 'N': 8640, 'L': 49893, 'S': 4532, 'R': 2449}
+Full gate and query tests 296 protected-walk source rows 1170
+Dynamic expansion comparisons 530
+Branch L all 4096 directed graphs on four terminals passed
+Branch S all 4096 directed graphs on four terminals passed
+Branch R all 4096 directed graphs on four terminals passed
+Additional random linkage tests {'S': 185, 'L': 76, 'R': 56}
+Checking colour.py
+Preprint path on 2 vertices: 24 host vertices, 48 arcs, 12 kernels, 6 extendible choices
+Preprint path on 3 vertices: 42 host vertices, 81 arcs, 6 kernels, 6 extendible choices
+Preprint path on 4 vertices: 60 host vertices, 114 arcs, 0 kernels, 0 extendible choices
+antichain K1 6 vertices, 3 projected colourings
+antichain K2 78 vertices, 6 projected colourings
+antichain K3 150 vertices, 6 projected colourings
+antichain K4 222 vertices, 0 projected colourings
+fork K1 10 vertices, 3 projected colourings
+fork K2 138 vertices, 6 projected colourings
+fork K3 266 vertices, 6 projected colourings
+fork K4 394 vertices, 0 projected colourings
+Checking circuit.py
+Two-query XOR circuit, checked whole-host kernel sets 1184 {'L': 1020, 'S': 108, 'R': 56}
+Checking pair.py
+Two-port instances with exactly one kernel: 1184 matching the proposed pair: 296
+Checking independent/check.py
+old path 2 V,E,K,choices 24 48 12 6
+extensions of 01 [[0, 7, 13, 15, 16, 18, 20, 22], [0, 7, 13, 15, 16, 18, 21, 23]]
+all forward DAGs 2 2
+old path 3 V,E,K,choices 42 81 6 6
+all forward DAGs 3 8
+old path 4 V,E,K,choices 60 114 0 0
+all forward DAGs 4 64
+safe rows / walk disagreements on 3 vertices 159744 0
+acyclic walk-only example passed
+palette 0 {'Y': 1, 'dynamic hard': 0}
+palette 1 {'N': 1, 'dynamic hard': 0, 'Y': 1}
+palette 2 {'N': 9, 'dynamic hard': 6, 'L': 3, 'Y': 4}
+palette 3 {'N': 209, 'dynamic hard': 450, 'L': 252, 'S': 27, 'Y': 10, 'R': 14}
+palette 4 {'N': 8640, 'dynamic hard': 65118, 'L': 49893, 'S': 4532, 'R': 2449, 'Y': 22}
+bipartite lists 3 turns 4096
+bipartite lists 5 turns 4096
+PASS
+Checking independent/stress.py
+all eligible endpoint choices through 3, padded M, complete wires Counter({'whole': 968, 'L': 776, 'walk false positive': 484, 'S': 96, 'R': 96})
+all 3-index wire sets, long words Counter({'whole': 768, 'walk false positive': 384, 'L': 256, 'S': 256, 'R': 256})
+random terminals with unrestricted incidence Counter({'walk false positive': 652, 'S': 464, 'L': 307, 'R': 113, 'whole': 0})
+variable directed-path pattern; input port negates Hamiltonicity Counter({False: 3136, True: 960})
+PASS
+Checking independent/examples.py
+F1 13 vertices 21 arcs; simple rows [[], [2, 4, 5, 7, 8, 10], [3, 5, 6, 8, 9, 11], [1, 4, 6, 7, 9, 12], [0, 1, 2, 5, 7, 8, 10], [0, 2, 3, 6, 8, 9, 11], [0, 1, 3, 4, 7, 9, 12], [0, 1, 2, 4, 5, 8, 10], [0, 2, 3, 5, 6, 9, 11], [0, 1, 3, 4, 6, 7, 12], [0, 1, 2, 4, 5, 7, 8], [0, 2, 3, 5, 6, 8, 9], [0, 1, 3, 4, 6, 7, 9]] kernels []
+F4 10 vertices 15 arcs; simple rows [[], [2, 4, 7], [3, 5, 8], [1, 6, 9], [0, 2, 7], [0, 3, 8], [0, 1, 9], [0, 2, 4], [0, 3, 5], [0, 1, 6]] kernels []
+F5 10 vertices 15 arcs; simple rows [[], [2, 4, 7], [3, 5, 8], [1, 6, 9], [0, 2, 7], [0, 3, 8], [0, 1, 9], [0, 2, 4], [0, 3, 5], [0, 1, 6]] kernels []
+PASS
+Checking independent/second.py
+A: ordered products and incomparable unions on 4 points: 126025 pairs
+A: true tables, certified subtables, thresholds: 4096 531441 r=1..5
+A: literal mixed queries including shared terminal-edge endpoints: 320
+A: mixed sizes, fixed global bound 5, NAND with output triangle: 64
+A: dynamic length-four bundle words and disagreements with fixed choices: 1296 42
+A: k=4 diamond, vertices, projections, kernels, multiplicities: 92 48 432 [9]
+PASS base

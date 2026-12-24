@@ -1,0 +1,192 @@
+Lean (version 4.26.0, x86_64-unknown-linux-gnu, commit d8204c9fd894f91bbb2cdfec5912ec8196fd8562, Release)
+Checking Paths.lean
+Checking Bundles.lean
+Checking Logic.lean
+Checking Linkage.lean
+Checking Colour.lean
+Checking Chains.lean
+Checking Ports.lean
+Checking Stronger.lean
+Checking Unified.lean
+Checking Review.lean
+Checking Extra.lean
+Checking Survival.lean
+Checking Bridge.lean
+Checking Consequences.lean
+Checking Counts.lean
+Checking Exact.lean
+Checking Uniform.lean
+Checking Result.lean
+'Paths.TC.trans' does not depend on any axioms
+'Paths.safe_iff_transitive' does not depend on any axioms
+'Paths.skip' depends on axioms: [propext, Quot.sound]
+'Paths.erase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paths.protected_to_simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paths.widen' depends on axioms: [propext]
+'Paths.unique' depends on axioms: [propext]
+'Paths.mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paths.protected_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bundles.ends' does not depend on any axioms
+'Bundles.via_full' does not depend on any axioms
+'Bundles.live_iff' does not depend on any axioms
+'Bundles.pair_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bundles.reflexive_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Logic.exact_table' depends on axioms: [propext, Quot.sound]
+'Logic.parallel_query' depends on axioms: [propext, Quot.sound]
+'Logic.kernel_nor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Logic.lift_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Logic.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Logic.triangle_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Logic.nor_unique' depends on axioms: [propext, Quot.sound]
+'Logic.nor_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Logic.projected_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Linkage.mustCross' does not depend on any axioms
+'Linkage.suffix' does not depend on any axioms
+'Linkage.split' depends on axioms: [propext]
+'Linkage.append' does not depend on any axioms
+'Linkage.linkage_iff' depends on axioms: [propext]
+'Colour.pair_filter' depends on axioms: [propext, Quot.sound]
+'Colour.single' depends on axioms: [propext, Quot.sound]
+'Colour.green_end' depends on axioms: [propext, Quot.sound]
+'Colour.frow' depends on axioms: [propext, Quot.sound]
+'Colour.choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Colour.forced' depends on axioms: [propext, Quot.sound]
+'Colour.start' depends on axioms: [propext, Quot.sound]
+'Colour.push' depends on axioms: [propext, Quot.sound]
+'Colour.no_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chains.peel' depends on axioms: [propext, Quot.sound]
+'Chains.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chains.fill' depends on axioms: [propext, Quot.sound]
+'Chains.expand' depends on axioms: [propext, Quot.sound]
+'Chains.final_same' does not depend on any axioms
+'Chains.cross' depends on axioms: [propext]
+'Chains.second' depends on axioms: [propext]
+'Chains.cut' depends on axioms: [propext]
+'Chains.nodup' depends on axioms: [propext]
+'Chains.build2' depends on axioms: [propext]
+'Chains.build1' depends on axioms: [propext]
+'Chains.coloured_linkage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ports.head' depends on axioms: [propext]
+'Ports.sink' does not depend on any axioms
+'Ports.private_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ports.local_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ports.stop_port' does not depend on any axioms
+'Ports.foreign_port' depends on axioms: [propext, Quot.sound]
+'Ports.foreign_c' depends on axioms: [propext, Quot.sound]
+'Ports.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ports.wire' depends on axioms: [propext, Quot.sound]
+'Ports.read_query' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ports.interface' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ports.existence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stronger.propagation' does not depend on any axioms
+'Stronger.extends_iff' does not depend on any axioms
+'Stronger.tiny_bridge' does not depend on any axioms
+'Stronger.forget_small' does not depend on any axioms
+'Stronger.width_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stronger.no_queries_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stronger.Fone_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unified.log_mem' depends on axioms: [propext, Quot.sound]
+'Unified.read' depends on axioms: [propext, Quot.sound]
+'Unified.writeLocal' depends on axioms: [propext, Quot.sound]
+'Unified.unprefix' depends on axioms: [propext]
+'Unified.addPrefix' depends on axioms: [propext, Quot.sound]
+'Unified.read_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unified.full_interface' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unified.kernels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.exception_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.wire_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.supplied_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Extra.stays' depends on axioms: [propext, Quot.sound]
+'Extra.restrict_iff' depends on axioms: [propext, Quot.sound]
+'Extra.retained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Extra.exact_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Survival.blocked' does not depend on any axioms
+'Survival.shortcut' does not depend on any axioms
+'Survival.changeLS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Survival.changeR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Survival.before' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Survival.after' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.liftPrefix' does not depend on any axioms
+'Bridge.restrictPrefix' depends on axioms: [propext]
+'Bridge.split' depends on axioms: [propext]
+'Bridge.pin' does not depend on any axioms
+'Bridge.literalLS' depends on axioms: [propext, Quot.sound]
+'Bridge.literalR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.editLS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.editR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Consequences.survives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Consequences.transferBack' does not depend on any axioms
+'Consequences.another' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Consequences.filterKernels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Consequences.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Counts.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Counts.run_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Counts.tri_exact' does not depend on any axioms
+'Counts.unique_triangles' depends on axioms: [propext]
+'Counts.take_lt' depends on axioms: [propext, Quot.sound]
+'Counts.exact_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Counts.exact_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exact.next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exact.encode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exact.recover' depends on axioms: [propext, Quot.sound]
+'Exact.simple' depends on axioms: [propext, Quot.sound]
+'Exact.canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exact.decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exact.accept' depends on axioms: [propext, Quot.sound]
+'Exact.atPort' depends on axioms: [propext]
+'Exact.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exact.nested' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exact.Literal.bare' depends on axioms: [propext, Quot.sound]
+'Exact.Literal.old' depends on axioms: [propext, Quot.sound]
+'Exact.Literal.closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exact.Literal.ports' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exact.Literal.edit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exact.Literal.concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exact.Literal.filter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exact.Uniform.bare' depends on axioms: [propext, Quot.sound]
+'Exact.Uniform.head' depends on axioms: [propext, Quot.sound]
+'Exact.Uniform.inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exact.Uniform.noSink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exact.Uniform.wire' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exact.Uniform.guards' depends on axioms: [propext, Quot.sound]
+'Exact.Uniform.edit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exact.Uniform.after' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exact.Uniform.noExit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exact.Uniform.ports' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exact.Uniform.concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exact.Uniform.filter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exact.Uniform.first' does not depend on any axioms
+'Exact.Uniform.alternatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exact.cover' depends on axioms: [propext, Quot.sound]
+'Exact.size' depends on axioms: [propext, Quot.sound]
+'Exact.Literal.clean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exact.Literal.swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exact.Uniform.safe' depends on axioms: [propext, Quot.sound]
+'Exact.Uniform.clean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exact.Uniform.swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exact.small' depends on axioms: [propext, Quot.sound]
+'Exact.literalSparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exact.Uniform.sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exact.allGaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exact.logarithmic' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Exact.Realizes : {C : Type} → (C → C → Prop) → Nat → Nat → Nat → Prop :=
+fun {C} H n a b =>
+  ∃ V vs G p s,
+    (∀ (i : V), i ∈ vs) ∧
+      vs.length ≤ 24 * n + 42 ∧
+        Exact.Sparse G ∧
+          Exact.Sound G s ∧
+            Exact.Recolor G ∧
+              (∀ (i j : V), Bridge.Reach (G true) H i j ↔ Bridge.Reach (G false) H i j ∨ i = p ∧ j = s) ∧
+                ¬Bridge.Reach (G false) H p s ∧
+                  (∀ (e : Bool),
+                      ∃ l,
+                        l.Nodup ∧
+                          (l.length = if e = true then a else b) ∧
+                            ∀ (K : V → Prop), Logic.Kernel (Bridge.Reach (G e) H) K ↔ K ∈ l) ∧
+                    ∀ (K : V → Prop),
+                      Logic.Kernel (Bridge.Reach (G false) H) K → Logic.Kernel (Bridge.Reach (G true) H) K
+Exact.logarithmic {C : Type} {H : C → C → Prop} {i j : C} (path : Exact.Uniform.Pos H i j)
+  (cyc : Exact.Uniform.Pos H j j) (miss : ¬H i j) {a b : Nat} (ba : b ≤ a) : Exact.Realizes H (a.log2 + 1) a b
+152 named theorems passed the dependency audit
+PASS lean

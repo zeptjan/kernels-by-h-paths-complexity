@@ -1,0 +1,8 @@
+Checking final_audit.py
+Enumeration controls 64 PASS
+Tables 66067 [('L', 59369), ('R', 1625), ('S', 2151), ('anti', 37), ('empty', 5), ('fork', 73), ('order', 242), ('row', 2528), ('universal', 37)] signatures 21
+Edits 1050 [('L', 200), ('R', 200), ('S', 200), ('anti', 50), ('fork', 50), ('order', 150), ('row', 200)]
+Longest path observed by case (arcs) [('L', 2), ('R', 6), ('S', 4), ('anti', 4), ('fork', 6), ('order', 2), ('row', 2)]
+Largest host (vertices) 1159
+PASS labelled survival and destruction, full relations, path cap and uniqueness
+PASS audit

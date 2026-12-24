@@ -1,0 +1,254 @@
+\pagehead{11}{One recolouring and one lost pair}
+For the rest of the main text use ordinary legal paths and hosts without parallel arcs. Write $R(D)$ for the reachability relation and $\mathcal K(D)$ for the family of kernels. We compare hosts on the same vertex set with the same arcs. One specified arc changes colour. We require a sink $s$ and a vertex $p\ne s$ with
+\[
+ R(D)=R(D')\mathbin{\dot\cup}\{(p,s)\}. \tag{3}
+\]
+In particular $p$ genuinely loses access to $s$. The difference concerns the whole relation, including auxiliary vertices.
+
+\sub{What the loss implies}
+All old kernels contain $s$ and omit $p$. Deleting the pair preserves independence. Only absorption of $p$ can fail, so an old kernel survives exactly if $p$ still reaches a member. Conversely any post-edit kernel omitting $p$ was old, since restoring the pair creates no internal conflict and cannot hurt absorption. Compare [15] after reversing the relation.
+
+A replacement kernel thus contains $p$. For a precise test let $I,O$ be the in- and out-neighbours of $p$ in $R(D')$, and put $U=V\setminus(\{p\}\cup I\cup O)$. A replacement exists exactly if the restriction of $R(D')$ to $U$ has a kernel $L$ absorbing every vertex of $O\setminus I$ in $R(D')$. Indeed independence forces the form $\{p\}\cup L$, vertices of $I$ reach $p$, and all other outsiders must reach $L$. These conditions also suffice. Restrict the relation after computing paths.
+
+\sub{Realising (3) at a port}
+Start with Lemma 5.1 and a query-free port $p$, so $p$ cannot yet reach $s$. Add a fresh relay $r$ with the sole exit $r\to s$. It is excluded from all kernels. No path using $r$ ends outside $\{r,s\}$. The direct arc always lets $r$ reach $s$.
+
+\key{L and S.} Prefer a cyclic colour with a missing loop if one exists, taking $a=b$ (L). Otherwise both loops hold. Case S has $ba$ forbidden. Add $p\ar a r$ and recolour $r\to s$ from $d$ to $b$ with $ad$ allowed. Cyclicity gives $d$. Every positive arrival at $p$ ends on $a$ in L or $b$ in S, blocking continuation. Only $p$ loses sink access.
+
+\key{R.} Both loops and $ba$ hold. The only entrance to $p$ is $c\ar a p$. Add $c\ar a r$ and $r\ar b s$, and recolour $p\to r$ from $b$ to $a$. Before, only $p$ can use $p\ar b r\ar b s$. After, $ab$ blocks the last turn. Every new suffix $c\ar a p\ar a r$ shortens to $c\ar a r$, preserving the entering turn and simplicity. Thus no source gains reachability to $r$. Every path using $r$ ends there or at $s$.
+
+
+Therefore, in equation (2) at $p$ alone, insert an extra disjunct $e$, with $e=1$ before recolouring and $e=0$ afterwards. All other equations are unchanged. The proof also permits several distinct query-free ports, with separate relays. Since a relay can exit only to the sink, the others do not affect the path comparison for any one edit.
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,pt/.style={circle,draw=ink,fill=ink!4,minimum size=6.8mm,inner sep=0pt},line width=.8pt]
+\foreach \x/\nam in {0/l,8/r}{
+  \node[pt] (\nam p) at (\x,0) {$p$};
+  \node[pt] (\nam r) at (\x+2,0) {$r$};
+  \node[pt] (\nam s) at (\x+4,0) {$s$};
+}
+\draw[->] (lp) -- node[above] {$a$} (lr);
+\draw[->,ocean,very thick] (lr) -- node[above] {$d\to b$} (ls);
+\node[pt] (c) at (9,1.35) {$c$};
+\draw[->] (c) -- node[left] {$a$} (rp);
+\draw[->] (c) -- node[right] {$a$} (rr);
+\draw[->,ocean,very thick] (rp) -- node[below] {$b\to a$} (rr);
+\draw[->] (rr) -- node[above] {$b$} (rs);
+\node[font=\small\sffamily,text=ink] at (2,-1) {L and S};
+\node[font=\small\sffamily,text=ink] at (10,-1) {R with the shortcut};
+\end{tikzpicture}
+
+{\small The highlighted arc changes colour. In R the shortcut preserves access to $r$ from $c$ and its legal predecessors. The only change in either relation is the loss of $(p,s)$.}
+\end{center}
+
+\pagehead{11.1}{Survival with a hidden kernel of size two}
+\key{Theorem 12.} Fix $H$ with $\gap(H)$. Deciding post-edit kernel existence is $\Th$-hard even under these simultaneous promises.
+\begin{itemize}
+\setlength\itemsep{1pt}
+\item One specified arc is recoloured. The only lost pair is $(p,s)$, the target is a sink, and no pair is gained.
+\item There is exactly one initial kernel $K$. It has two vertices. The input gives $p,s$ but does not supply $K$.
+\item Afterwards the kernel family is either $\{K\}$ or empty.
+\end{itemize}
+The total language requiring the promises and survival is $\Th$-complete. Here $\Th$ denotes polynomial time with nonadaptive NP queries.
+
+\sub{Why size two is sharp}
+Every initial kernel contains $s$ and excludes $p$. Only absorption of $p$ can fail when $(p,s)$ disappears. Thus an initial kernel survives exactly when $p$ can still reach a member of it. A singleton would be $\{s\}$, which always fails this test. With two vertices a yes-instance becomes possible.
+
+\sub{Encoding the decision in the second vertex}
+Let a parallel computation have $h$ NP questions, true yes-set $Y$, and polynomial-time output bit $f(Y)$. Certify positive answers on a subset $X$ and give it score $2|X|+f(X)$. Feasible sets are exactly $X\subseteq Y$. Every proper subset scores at most $2|Y|-1$, so the maximum is
+\[
+ m=2|Y|+f(Y).
+\]
+For $0\le i\le 2h+1$ put the NP question of whether any feasible score exceeds $i$ at port $t_i$ via [6] and Lemma 5.1. These questions succeed exactly below $m$. Add two query-free ports $p,z$ and use the following complete list of wires.
+\[
+ t_i\to p,\quad t_i\to t_j\ (j<i),\qquad z\to t_i\ (\text{all }i),\qquad
+ p\to z,\quad p\to t_i\ (i\text{ odd}).
+\]
+Apply the relay at $p$. In either host, selecting $p$ excludes every $t_i$, hence forces $z$, in conflict with $p\to z$. With $p$ absent, the queries exclude $t_i$ for $i<m$. This forces $t_m$ in, all higher ports out and $z$ out. Before the edit $p$ reaches $s$, giving exactly $K=\{s,t_m\}$. Afterwards $p$ is absorbed precisely for odd $m$. The construction is polynomial, and the rejection case has no replacement kernel.
+
+\sub{Checking the promises in the total language}
+Check the syntax and ask all reachability questions in parallel. For each possible pair of table sizes, ask whether path-witnessed subtables of those sizes admit a common two-vertex kernel. For each host and each possible size, also ask whether such a subtable admits two distinct kernels. These are polynomially many NP questions. At the true sizes every witnessed subtable is exact. Check the loss and require a common two-vertex kernel and no multiplicity. This proves membership. \done
+
+{\small\key{Input convention.} With the correct $K$ supplied and the promises trusted, one surviving path from $p$ to $K$ suffices as an NP certificate. The hidden-kernel argument uses the fact that the second vertex is unknown.}
+
+\pagehead{12}{Prescribing both kernel counts}
+\key{Theorem 13.} Fix $H$ satisfying $\gap(H)$. For every pair of integers $0\le B\le A$ there are hosts $D,D'$ differing in the colour of one arc such that
+\[
+ R(D)=R(D')\,\dot\cup\,\{(p,s)\},\quad
+ \mathcal K(D')\subseteq\mathcal K(D),\qquad
+ |\mathcal K(D)|=A,\qquad |\mathcal K(D')|=B.
+\]
+Here $s$ is a sink and $(p,s)$ is genuinely lost. Both the number of vertices and the number of arcs are $O_H(1+\log_2(A+1))$. Both bounds are optimal up to constant factors as $A$ grows. The construction in Section 12.1 gives constants independent of $H$.
+
+\sub{A triangle that selects entire kernels}
+Use equation (2) with the relay of Section 11. Take query-free ports $p,v,w$ with precisely the outgoing wires $p\to v,o$, $v\to w$, $w\to p$, where $o$ is a separate output port. Write $U,V,W,O$ for their membership bits and let $e$ be one before the edit at $p$ and zero afterwards. The equations are
+\[
+ U=\neg(e\lor V\lor O),\quad V=\neg W,\quad W=\neg U.
+\]
+Since $V=U$, the sole possible triple is $(0,0,1)$, and it works exactly if $e\lor O=1$. Every other equation stays fixed. Hence, even if the rest of the network has feedback,
+\[
+ \boxed{\quad \mathcal K(D')=\{K\in\mathcal K(D):o\in K\}.\quad}
+\]
+An unedited copy of this triangle with no relay has $e=0$ throughout. It requires its output to be true in both hosts.
+
+\sub{Two comparisons on the same bits}
+Choose $n=\max(1,\lceil\log_2(A+1)\rceil)$. Use $n$ reciprocal pairs $x_i,\bar x_i$ with no other outgoing wires. Exactly one port per pair is selected. Write $X=\sum_{i=0}^{n-1}2^i k_{x_i}$. Feed these bits into two acyclic NOR circuits for $X<A$ and $X<B$. Gate wires point to their inputs. Attach an unedited triangle to the first output and the editable triangle to the second.
+
+For clarity, to compare with a fixed $T<2^n$, start with $z=0$. Scan the bits from least significant to most significant. For the next threshold bit $t_i$ set
+\[
+ z\gets\begin{cases}
+ \neg k_{x_i}\ \land z & t_i=0,\\
+ \neg k_{x_i}\ \lor z & t_i=1 .
+ \end{cases}
+\]
+A differing new high bit decides the comparison, and equal bits retain the previous answer. Each update uses two NOR gates using the available complementary port. An empty NOR and its negation give the two constants. This uses linearly many gates and wires.
+
+Every $X$ determines the gate values uniquely. Before the edit exactly $0\le X<A$ extend to kernels. Afterwards precisely $0\le X<B$ do. In both cases each admissible extension is unique, and a surviving extension retains every vertex. This includes $B=0$ and $A=B$, even when both are zero. Distinct labels differ on at least one input pair, so no two labels give the same vertex set.
+
+
+\sub{Exact size of the wire digraph}
+The input pairs use $2n$ ports and $2n$ wires. The two comparisons together use $4n+4$ ports and $6n+2$ wires, including private constant gates for each. The triangles add six ports and eight wires. Thus there are $m=6n+10$ ports and $W=8n+10$ wires. The port construction already gives the claimed upper order for fixed $H$.
+
+\pagehead{12.1}{Uniform size and optimality}
+\sub{A construction using at most three colours}
+The counting proof uses no private queries. We can therefore shorten the wires. First, if any colour $a$ has no loop but allows a successor $d$, represent every wire by a single $a$-arc. Use $p\ar a r$ and change $r\to s$ from $d$ to $a$. No two wires can concatenate. Only the direct source $p$ can traverse the relay to $s$ before the edit. Call this compact L.
+
+Otherwise every colour with a successor has a loop. Take a positive colour walk from a gap source to its target $b$. Let $a$ be the last colour on that walk for which $ab$ fails, and $h$ its successor. Then $ah,hb,aa,bb$ hold. Indeed $b$ is cyclic, and $h$ has a turn to $b$ by the choice of $a$. The three colours are distinct.
+
+For each port $p_i$ use the arcs
+\[
+ p_i\ar a y_i,\qquad y_i\ar b s,\qquad
+ y_i\ar h c_i\ar b d_i\ar b y_i .
+\]
+Every auxiliary vertex can reach $s$ by $b$-arcs, except for $r$ which reaches it directly in either colouring. A start at $p_i$ cannot use $y_i\to s$ because $ab$ fails, and cannot return from $d_i$ to the visited $y_i$.
+
+\key{Compact S.} If $ba$ fails, add $d_i\ar b p_j$ per wire. Arrival at $p_j$ blocks its $a$-exit. Use the relay of Section 11 with $d=a$.
+
+\key{Compact R.} If $ba$ holds, add $c_i\ar a p_i$ at each index and $d_i\ar a c_j$ per wire. Returning to $p_i$ from its own $c_i$ repeats a vertex. The foreign arrival at $c_j$ blocks the $b$-exit. It can proceed through $p_j$ into $y_j$, but the sink turn fails and finishing the guard chain would revisit $c_j$. Thus no second wire is possible. Use the R relay of Section 11.
+
+Including the sink and relay, the respective vertex and arc counts are
+\[
+ (m+2,W+2),\quad (4m+2,5m+W+2),\quad (4m+2,6m+W+3).
+\]
+In particular $N\le24n+42$ vertices and $M\le44n+73$ arcs suffice.
+
+\sub{Lower bounds for every host meeting the promise}
+In the initial relation remove all sinks and all vertices reaching a sink. Their membership is forced. On the $t$ remaining vertices each kernel restricts injectively to a maximal independent set of the undirected conflict graph of the restricted relation. Indeed an omitted remaining vertex must reach a selected remaining vertex. Compute paths before restricting.
+
+The lost pair cannot be a physical arc. Its old witness therefore contains an interior vertex. This vertex and $p$ both reach $s$ and both have an outgoing arc. Hence $t\le\min(N-3,M-2)$, since each remaining vertex also has an outgoing arc. The Moon--Moser bound [14] gives $A\le3^{t/3}$, so for $A>0$,
+\[
+ \boxed{N\ge 3+3\log_3 A,\qquad M\ge 2+3\log_3 A.}
+\]
+For completeness, the bound on maximal independent sets follows by induction, starting at the empty graph. Every maximal independent set meets the closed neighbourhood of a minimum-degree vertex of degree $d$. For each possible chosen neighbour (including the vertex itself), remove that choice and its neighbours. The remainder is maximal independent in a graph with at most $t-d-1$ vertices. Thus at most $(d+1)3^{(t-d-1)/3}\le 3^{t/3}$ sets are possible, since $j\le3^{j/3}$ for every positive integer $j$. This proves both optimality claims of Theorem 13. \done
+
+\pagehead{12.2}{Consequences for gap patterns}
+\sub{Oriented hosts of maximum total degree six}
+\key{Corollary 14.} Theorem 13 can also be realised on weakly connected hosts with no opposite arcs and $\deg^-(v)+\deg^+(v)\le6$ at every vertex. The following modifications are separate from the Lean construction.
+
+In compact L, replace each reciprocal input pair by a directed four-cycle $x_i,\bar x_i,u_i,v_i,x_i$ on $a$. The choices at $x_i,\bar x_i$ remain complementary and each choice extends uniquely. No two $a$-arcs can concatenate. Each input occurs at most once per comparator, so the maximum total degree is at most four. Each pair is used in the comparisons, which meet their triangles. The relay joins the editable triangle to $s$.
+
+In S and R, merge the $m$ guard exits to $s$ through a binary tree with leaves $y_i$ and a final root arc to $s$, directed towards $s$ and coloured $b$. Keep $r\to s$ direct. Every tree vertex reaches $s$. Entering a guard on $a$ still blocks the tree. The edit proof is unchanged, and the tree joins all blocks.
+
+Each wire row has at most two entries. Each input has at most three incoming wires, counting its mate, and other ports have at most one. In R a $c_i$ has at most four incoming and two outgoing arcs, except that the edited block adds one exit where only one wire arrives. In S at most three wires arrive at a port. Guard vertices have degree four, $d_i$ and tree interiors at most three. The relay has degree at most three and $s$ at most two. Block types and the absence of wire loops exclude opposite arcs. The tree adds $m-1$ vertices and arcs, giving uniform bounds $30n+51$ vertices and $50n+82$ arcs.\done
+
+\sub{Successive recolourings and prescribed survivors}
+\key{Corollary 15.} For any $A_0\ge A_1\ge\cdots\ge A_k\ge0$, share one input word and a permanent comparison with $A_0$. For each later threshold compute the comparison with that threshold and give it a private triangle with an initially active relay. Recolour the relays in order. A path using one relay ends there or at $s$, so the other relays do not affect its proof. Each edit loses precisely its own pair $(p_j,s)$, even on a plateau. After step $j$ exactly the old extensions with $X<A_j$ remain, since the conjunction of active comparisons is the most restrictive one. This uses
+\[
+ O\big((k+1)(1+\log(A_0+1))\big)
+\]
+vertices and arcs. This statement uses the compact construction without the degree constraint.
+
+More generally the editable test can compute any Boolean predicate on the labels. A disjunction of equality tests for $F\subseteq\{0,\ldots,A-1\}$ costs $O(1+n|F|)$ extra gates and wires. Each label still has a unique extension, so precisely the indicated sets survive. The choice of $F$ is made when building the host. The auxiliary coordinates are present in both colourings.
+
+\sub{Example}
+With $A=5$ and $B=3$, three bits suffice. The first triangle admits labels $000$ through $100$. The edit keeps the three kernels labelled $000,001,010$, with every member unchanged. For a drop from $2^n$ to one, omit the first triangle and use a single NOR of all $x_i$ as the editable output. Only the all-zero label survives.
+
+\pagehead{13}{Which patterns allow all count pairs?}
+\key{Theorem 16.} For a finite turn pattern $H$ the following are equivalent.
+\begin{enumerate}
+\item For every $0\le B\le A$, some one-arc recolouring satisfies (3), gives exactly $A$ and $B$ kernels, and has $\mathcal K(D')\subseteq\mathcal K(D)$.
+\item The same holds using at most three colours and $O(1+\log(A+1))$ vertices and arcs, with absolute constants.
+\item $H$ has at least one allowed turn and fails to be a preorder on at most two mutual classes.
+\end{enumerate}
+
+\key{Necessity.} With no allowed turn, every legal path is a single arc, precluding (3). For a preorder with at most two classes, Section 3 guarantees a kernel after every recolouring, precluding $B=0$. This proves that the first condition implies the third. The second implies the first immediately.
+
+\sub{Sufficiency via direct wires}
+Assume the third condition. If $\gap(H)$ holds, Theorem 13 and Section 12.1 suffice. Consider a missing loop at $a$, even if $a$ is acyclic. If $a$ has a successor, use compact L. If it has none, choose any allowed turn $cd$. Represent each wire directly on $a$. Add $p\to r$ of colour $c$, changed to $a$, and $r\to s$ on $d$. An arrival in $a$ blocks both departures, so only $p$ loses $s$. In particular $c=d$ is allowed. Neither version needs auxiliary vertices besides $r,s$.
+
+If all loops exist, a failure of transitivity gives a gap, so it remains to handle preorders with at least three mutual classes. Pick three distinct representatives as in Section 3.
+
+\sub{A two-step wire}
+If $a<b$ and $a\not\le c$ among the representatives, realise wire $ij$ by $i\ar a x\ar b j$ and $x\ar c s$ with fresh $x$. The turn $ab$ holds and $ba,ac$ fail. Hence each intermediate reaches the sink but no port can use its sink exit, and a second wire is impossible. Add $p\ar a r$ and recolour $r\to s$ from $b$ to $c$. The incoming colour $b$ prevents any other source from using $p$ to reach $r$.
+
+In these cases the wire equations of Section 12 hold, with the same unique extension and constant cost per wire. If no such triple exists, every representative below another lies below both others. The remaining possibilities on the chosen three classes are an antichain or a fork with one minimum and two incomparable maxima. They require an alternative implementation of Boolean constraints.
+
+
+\begin{center}
+\begin{tabularx}{.97\linewidth}{@{}Xll@{}}\toprule
+Pattern case & Implementation & Section\\\midrule
+Missing loop & Direct wires & 12.1, 13\\
+Reflexive, nontransitive & Compact S or R & 12.1\\
+Preorder with $a<b$, $a\not\le c$ & Two-step wires & 13\\
+Three incomparable representatives or fork & Clause chains & 13.1\\\bottomrule
+\end{tabularx}
+\end{center}
+{\small Apply the table after excluding the two obstructions in the necessity proof. In a large preorder more than one choice of representatives can work.}
+
+\pagehead{13.1}{The fork and the antichain}
+Use $G,B,R$ and the kernel-free host $F$ of Section 3. The cross-turns $GB,BG$ fail. The antichain uses the directed triangle, and the fork uses the seven-vertex obstruction with $R<G,R<B$.
+
+\sub{Unique extensions of Boolean assignments}
+Represent each variable, including every gate value, by a reciprocal pair on $G$ with no other exits. A kernel selects exactly one truth value per pair. For each NOR gate exclude every invalid local truth-table row by a clause of at most three literals. Use one variable per input or gate. Merge repeated arguments and keep fan-in at most two. A forbidden valuation gives the disjunction of literals false precisely on that valuation. Require the first comparison output by a unit clause. Gate evaluation is unique once the input bits have been set.
+
+For each clause form a directed chain of positions in literal order on $G$. From each position add a $B$-arc to the variable port that falsifies its literal. Attach a private copy of $F$ with a $G$-arc from every vertex of the copy to every position. A path leaving $F$ cannot continue from the chain onto $B$. A $B$-arrival at a variable cannot follow $G$.
+
+A false literal rules out its position by independence. If no position is selected, the copy of $F$ would need its own kernel. Whenever a true literal exists, the last true position is forced since no later position or falsifying target can absorb it. It absorbs all earlier positions and every vertex of $F$. Thus each satisfying valuation extends uniquely, and no other valuation extends.
+
+\sub{Making the second comparison editable}
+Use fresh vertices $Q,P,r,s$ and a new $F$ with $B$-arcs from every vertex to $Q$. Add $Q\ar G P$, a $B$-arc from $P$ to the true port of the second comparison, and $P\ar B r$. Change $r\to s$ from $B$ to $G$. No vertex of this $F$ reaches beyond $Q$, so $Q$ is forced and $P$ excluded. A $G$-arrival at $P$ blocks $B$. Hence only $P$ loses $s$, with no gain, and after the edit $P$ is absorbed exactly when the second output is true. Here $r$ is forced out by $s$. Every vertex of the final $F$ is absorbed by $Q$. The chosen vertices in each surviving extension stay fixed. Every gate, clause and final test costs constant size, completing Theorem 16. \done
+
+
+\sub{Why uniqueness matters}
+The last true position rule gives exactly one extension per satisfied clause even if several literals are true. For instance, if the first and last positions are true, the last is selected and the first reaches it. Counting a choice of any true literal would assign extra weight to this valuation.
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,pt/.style={circle,draw=ink,minimum size=6mm,inner sep=1pt},sel/.style={fill=ocean!20,draw=ocean,line width=1pt}]
+\foreach \i/\x/\truth in {1/0/true,2/3/false,3/6/true}{
+ \node[font=\sffamily\small,text=ink] at (\x,.62) {\truth};
+ \ifnum\i=3 \node[pt,sel] (v\i) at (\x,0) {$v_{\i}$};\else \node[pt] (v\i) at (\x,0) {$v_{\i}$};\fi
+ \ifnum\i=2 \node[pt,sel] (t\i) at (\x,-1.35) {$f_{\i}$};\else \node[pt] (t\i) at (\x,-1.35) {$f_{\i}$};\fi
+ \draw[->,B,thick] (v\i) -- node[right] {$B$} (t\i);
+}
+\draw[->,G,thick] (v1) -- node[above] {$G$} (v2);
+\draw[->,G,thick] (v2) -- node[above] {$G$} (v3);
+\node[anchor=west,align=left,font=\sffamily\small] at (7.1,-.62) {Shaded vertices\\are selected.};
+\end{tikzpicture}
+
+{\small The chain vertices $v_i$ point to falsifying ports $f_i$. The last true position $v_3$ absorbs $v_1$ along two $G$-arcs. The copy of $F$ and the variable mates are omitted.}
+\end{center}
+
+For both types of host the initial count is therefore the number of labels $X<A$ and the final count the number with $X<A$ and $X<B$. Section 12.1 gives the same lower bounds for these constructions, since only the loss condition and the initial count entered that argument.
+
+\pagehead{14}{Counting survivors on short paths}
+\key{Theorem 17.} Fix any $H$ satisfying condition 3 of Theorem 16. On pairs of ordinary hosts without parallel arcs count either
+\[
+ |\mathcal K(D)\cap\mathcal K(D')|\quad\text{or}\quad
+ |\mathcal K(D)\setminus\mathcal K(D')|.
+\]
+Return zero unless one specified arc is recoloured, (3) holds for the specified $p,s$ with $s$ a sink, and every legal simple path in both hosts has at most nine arcs. Both functions are $\#\mathsf P$-complete under parsimonious reductions. Hardness already holds when initial kernels correspond bijectively to all input assignments and there are no replacements.
+
+\sub{Membership}
+Reject invalid syntax. Test the path cap by looking for a legal ten-arc prefix. If there is none, enumerate all legal simple paths of length at most nine to construct both relations. The exponents are fixed, so these checks and checking (3) take polynomial time. Guess one bit per vertex and check the indicated set on both relations. Each subset has just one computation branch. Neither path witnesses nor their multiplicity enter this count.
+
+\sub{Hardness}
+Start with a Boolean formula on $n$ declared variables. Counting its satisfying assignments is $\#\mathsf P$-complete under count-preserving reductions [17]. Equivalently, encode the polynomial-time verifier for a fixed-length witness by a Boolean circuit as in Section 7, and constrain every gate by its truth table and the output by a unit clause. Each accepting witness has a unique gate extension. Use binary and unary NOR gates with constants, merging repeated arguments.
+
+For the wire cases use reciprocal input pairs, evaluate the formula and attach just the editable triangle at its output. For the fork and antichain encode the gates by Section 13.1, omit the permanent output constraint and use its final editable test on the formula output. In either construction the initial family contains exactly $2^n$ kernels, one per assignment including assignments to unused variables. The same set survives precisely for a true output. For the destroyed count negate the output first. The reductions use polynomially many vertices and arcs.
+
+\sub{Why nine arcs suffice}
+Use the compact hosts without the merging tree. In L, the empty-row case and the two-step wire case no path can use a second wire. Direct inspection gives at most two arcs. In S a wire reaches a port on $b$ and stops. In R it reaches $c_j$ on $a$, so cannot enter $d_j$ then or revisit $c_j$ later. This also holds from auxiliary starts. Thus a path visits at most two four-vertex blocks plus $r,s$.
+
+In Section 13.1 a path leaving a clause obstruction visits at most its seven vertices and the three clause positions. The turn $GB$ prevents continuing to a variable. A path starting in the chain can take a $B$-exit only immediately, and cannot then take $G$. The final obstruction cannot pass $Q$, and the other new paths have at most two arcs. These bounds apply before and after the edit.\done
+
+{\small No $\#\mathsf P$ upper bound for unrestricted implicit reachability, or claim for the excluded patterns, is needed here.}

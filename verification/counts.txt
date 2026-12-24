@@ -1,0 +1,54 @@
+Checking pass4/verify.py words small four large
+PASS words {'L': 55, 'rows': 125840, 'maxV': 671, 'maxE': 1271, 'kernels': 4235, 'edits': 275, 'S': 110, 'max_degree': 26, 'R': 110}
+4096 solver controls OK
+PASS small {'patterns': 296, 'L': 35700, 'rows': 5869364, 'maxV': 138, 'maxE': 249, 'kernels': 613904, 'edits': 41440, 'S': 3780, 'R': 1960}
+PASS four {'patterns': 56874, 'L': 49893, 'rows': 7199832, 'maxV': 142, 'maxE': 261, 'kernels': 454992, 'edits': 56874, 'S': 4532, 'R': 2449}
+completed L {'L': 1138, 'rows': 207248, 'maxV': 154, 'maxE': 252, 'kernels': 89545, 'edits': 1138}
+completed S {'L': 1138, 'rows': 542052, 'maxV': 252, 'maxE': 448, 'kernels': 179090, 'edits': 2276, 'S': 1138}
+completed R {'L': 1138, 'rows': 951996, 'maxV': 306, 'maxE': 557, 'kernels': 268635, 'edits': 3414, 'S': 1138, 'R': 1138}
+PASS large {'L': 1138, 'rows': 951996, 'maxV': 306, 'maxE': 557, 'kernels': 268635, 'edits': 3414, 'S': 1138, 'R': 1138}
+Checking pass4/controls.py
+R shortcut removed, extra gain c->r detected
+no triangle, {s} replaced by {p,s} despite sole pair loss
+walk-only false positive to sink detected
+hidden pair threshold L 56 maxV 452 PASS
+hidden pair threshold S 56 maxV 248 PASS
+hidden pair threshold R 56 maxV 248 PASS
+Checking pass4/stronger.py
+L 153 oriented degree<=6, 128 five-edit chains, 7 ternary PASS
+S 153 oriented degree<=6, 128 five-edit chains, 7 ternary PASS
+R 153 oriented degree<=6, 128 five-edit chains, 7 ternary PASS
+136 empty-row and 136 order cases PASS
+fork False
+through A= 0 V= 77
+through A= 1 V= 77
+through A= 2 V= 131
+through A= 3 V= 131
+through A= 4 V= 185
+through A= 5 V= 185
+through A= 6 V= 185
+through A= 7 V= 185
+fork True
+through A= 0 V= 125
+through A= 1 V= 125
+through A= 2 V= 211
+through A= 3 V= 211
+through A= 4 V= 297
+through A= 5 V= 297
+through A= 6 V= 297
+through A= 7 V= 297
+PASS
+Checking pass4/patterns.py
+0 {'none': 1}
+1 {'none': 1, 'universal': 1}
+2 {'none': 1, 'row': 4, 'L': 7, 'universal': 4}
+3 {'none': 1, 'row': 60, 'L': 387, 'anti': 1, 'order': 15, 'fork': 3, 'universal': 10, 'S': 21, 'R': 14}
+4 {'none': 1, 'row': 2464, 'L': 58975, 'anti': 7, 'order': 304, 'fork': 22, 'S': 2130, 'R': 1611, 'universal': 22}
+PASS 66067 tables 21 distinct positive signatures, 210 host tests
+Checking pass4/circulant.py
+C43(1,7,8) empty family
+deleted (0,1), count 1, witness [0, 1, 5, 10, 14, 16, 19, 25, 28, 30, 34, 39]
+deleted (0,7), count 1, witness [0, 7, 9, 11, 13, 22, 24, 26, 28, 37, 39, 41]
+deleted (0,8), count 3, witness [0, 3, 5, 8, 14, 17, 19, 23, 28, 32, 34, 37]
+PASS (translations cover all arcs)
+PASS counts

@@ -1,0 +1,24 @@
+\pagehead{B.1}{Evidence for Sections 11--14}
+\sub{Formal guarantees}
+Seven additional modules contain 69 named theorems. They use the same dependency audit as Appendix B. The following distinctions matter when interpreting the proofs.
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}lX@{}}\toprule
+Module & Scope\\\midrule
+\code{Survival} & Blocked prefixes, the shortcut and triangle equations.\\
+\code{Bridge} & The relay comparison from concrete arcs under the stated entrance and freshness conditions. The prefix records all visited vertices.\\
+\code{Consequences} & Survival, transfer back, filtering under the triangle row constraints and the threshold selector equations.\\
+\code{Counts} & The arithmetic bit comparison, both triangles and the list of accepted integer labels.\\
+\code{Exact} & Explicit reciprocal pairs, gates and wires. A duplicate-free list of all kernels and a family identity under the interface. Also the direct missing-loop construction.\\
+\code{Uniform} & The three-colour S and R hosts, including simplicity at the repeated entrance and the reduction to the relevant turns.\\
+\code{Result} & The concrete theorem \code{Exact.logarithmic} and the guarantees in \code{Exact.Realizes}.\\\bottomrule
+\end{tabularx}
+\end{center}
+
+For $B\le A$, the last theorem assumes a missing turn $ij$ with $ij,jj\in H^+$. In particular it covers every gap. It supplies a list containing all vertices of length at most $24n+42$ with $n=1+\lfloor\log_2 A\rfloor$ for $A>0$ and $n=1$ for $A=0$. Each vertex has at most four possible targets. The hosts are loopless, colour-unique and differ by one recolouring. The theorem includes a sink, the exact loss, complete duplicate-free kernel lists of lengths $A,B$ and family inclusion.
+
+The formal result concerns Section 12.1. The original long chains, exact arc totals, lower bounds, degree and multiple-edit variants, full pattern criterion, and all complexity reductions rely on written arguments.
+
+\sub{Finite challenges}
+The archive includes the earlier 10,400 survival edits, 1,592 construction tests and the later 102,003 edits. Three negative controls remove the R shortcut, omit the triangle, or allow walks. Each exposes the corresponding failure. The suites have overlapping inputs.
+
+A separate final check recomputes the criterion on 66,067 labelled turn tables of orders zero through four. For 21 restricted signatures it builds actual hosts for all Boolean functions of up to two inputs and three functions of three inputs. It tests both count reductions, with 1,050 edits in total. It compares the full path relations and families, every gate value, input multiplicities and the simple-path bound. These are finite tests of the implementation. The arguments in Sections 13--14 establish the general claims.

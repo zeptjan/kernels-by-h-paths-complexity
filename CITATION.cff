@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Please cite the manuscript by zeptjan and identify the revision used. The repository also contains the verification code."
+title: "A complexity classification for kernels by H-paths"
+type: software
+authors:
+  - name: zeptjan
+version: "4"
+repository-code: "https://github.com/zeptjan/kernels-by-h-paths-complexity"
+license: MIT
+preferred-citation:
+  type: unpublished
+  title: "A complexity classification for kernels by H-paths"
+  authors:
+    - name: zeptjan
+  year: 2026
+  version: "4"
+  url: "https://github.com/zeptjan/kernels-by-h-paths-complexity/blob/main/paper/Paper-IV.pdf"
+  license: CC-BY-4.0

@@ -1,0 +1,35 @@
+Checking survival.py
+Gap patterns through three colours: 296
+All instances passed: 1184
+L unchanged: 510 lost: 510
+S unchanged: 54 lost: 54
+R unchanged: 28 lost: 28
+Checking relay_review.py
+PASS
+AND 520
+AND survived 130
+arbitrary 8320
+both unique 520
+brute tables 15916
+edits L 2400
+edits R 2160
+edits S 5840
+given 260
+given total 260
+kernel families 41600
+max vertices 496
+multiple before 2080
+replacement possible 5200
+rows 1341568
+score 520
+scores 2122
+word choices 130
+Checking check_counts.py
+Exponential examples 1184
+Prescribed counts L 136
+Prescribed counts S 136
+Prescribed counts R 136
+By construction and mode {('short', 'L'): 1020, ('short', 'S'): 108, ('short', 'R'): 56, ('general', 'L'): 136, ('general', 'S'): 136, ('general', 'R'): 136}
+Maximum host order 138
+All checks passed 1592
+PASS relay

@@ -1,0 +1,475 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,tabularx,tikz,fancyhdr,microtype}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{152F49}\definecolor{ocean}{HTML}{056A6B}
+\definecolor{B}{HTML}{195AB0}\definecolor{G}{HTML}{097447}\definecolor{R}{HTML}{B83528}
+\colorlet{bluec}{B}\colorlet{greenc}{G}\colorlet{redc}{R}
+\usepackage[colorlinks=true,linkcolor=ocean,urlcolor=ocean,pdftitle={A complexity classification for kernels by H-paths},pdfauthor={zeptjan}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\sffamily\bfseries\color{ocean} PAPER IV \quad / \quad GRAPH THEORY}
+\rhead{\small\sffamily\color{ink}KERNELS BY SIMPLE PATHS}
+\rfoot{\sffamily\small\thepage}\lfoot{\small\sffamily zeptjan\quad $\cdot$\quad Revision 4\quad $\cdot$\quad 24 December 2026}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\pagehead}[2]{\clearpage\pdfbookmark[1]{#2}{sec#1}{\sffamily\bfseries\color{ink}\LARGE #1\quad #2\par}\medskip}
+\newcommand{\sub}[1]{\par\medskip{\sffamily\bfseries\large\color{ocean}#1}\par}
+\newcommand{\key}[1]{\textbf{\color{ink}#1}}
+\newcommand{\code}[1]{{\small\ttfamily #1}}
+\newcommand{\ar}[1]{\xrightarrow{\,#1\,}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\newcommand{\done}{\unskip\nobreak\hfill$\square$}
+\newcommand{\lift}{\mathcal{L}}
+\newcommand{\dyn}{\mathcal{D}}
+\renewcommand{\arraystretch}{1.17}
+\begin{document}
+\newcommand{\Th}{\Theta^P_2}
+\newcommand{\NP}{\mathsf{NP}}
+\newcommand{\coNP}{\mathsf{coNP}}
+\newcommand{\kin}{\mathsf{Kern}(H)}
+\newcommand{\reach}{\leadsto}
+\newcommand{\gap}{\mathcal G}
+\pdfbookmark[1]{Classification}{start}
+{\sffamily\bfseries\color{ink}\fontsize{25}{29}\selectfont A complexity classification for\\[3pt] kernels by $H$-paths\par}
+{\large\sffamily zeptjan}\hfill{\sffamily\color{ocean}24 December 2026 \quad / \quad Revision 4}
+\par\medskip
+\key{Abstract.} We address Problem 16 of [1] for fixed turn patterns. Kernel existence by simple paths is universal, $\NP$-complete or $\Th$-complete, with a parallel-query reduction producing at most one kernel. We also classify dynamic existence. For ordinary paths, one recolouring can reduce any count $A$ to any $B\le A$, retaining exactly $B$ old kernels and losing only one pair to a sink, precisely when $H$ admits a turn and is outside the universal case. The vertex and arc bounds are logarithmic and optimal in order. For these patterns counting survivors is $\#\mathsf P$-complete even when legal paths have at most nine arcs.
+
+\sub{1\quad The question and the answer}
+Fix a finite digraph $H$ on a palette $C$. Write $ab$ for an allowed turn from colour $a$ to colour $b$. Loops in $H$ are optional. An input is a finite loopless digraph with arcs coloured in $C$. Opposite arcs and unused colours are allowed. For ordinary paths the results hold with or without parallel arcs. Reductions output valid, explicitly encoded instances. A legal path has positive length, distinct vertices and a colour sequence following the turns of $H$. Write $x\reach y$ for such reachability. A kernel is a set $K$ such that no two members are joined by a legal path and each vertex outside $K$ reaches some member. The decision problem $\kin$ asks if a kernel exists.
+
+A colour is \emph{cyclic} if it lies on a positive closed walk in $H$, including a loop. Write $H^+$ for positive transitive closure. Test whether
+\[
+  \gap(H):\quad\exists a,b\in C\qquad aa,bb,ab\in H^+\quad\text{and}\quad ab\notin H.
+\]
+Here $a=b$ is permitted. A directed cycle of length two without loops already satisfies this test. A preorder is a reflexive transitive relation. Its classes identify mutually related colours.
+
+\key{Theorem 1.} Under polynomial many-one reductions, the following exhaustive cases hold.
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}Xll@{}}\toprule
+Pattern & Kernel existence & Pair reachability\\\midrule
+Preorder on at most two mutual classes & Always yes & Polynomial\\
+All remaining patterns with $\gap(H)$ false & $\NP$-complete & Polynomial\\
+$\gap(H)$ true & $\Th$-complete & $\NP$-complete\\\bottomrule
+\end{tabularx}
+\end{center}
+The conditions are disjoint. Separating the two complexity classes is unnecessary. For reflexive $H$, the last row is exactly failure of transitivity. In particular, the three-colour pattern allowing every turn except $BG$ from Paper III lies in the last row. A single colour with no loop lies in the middle row. An empty palette permits only edgeless inputs.
+
+\key{Reading Problem 16.} The precise analogue of the walk theorem, \emph{always yes or $\NP$-complete} for every fixed pattern, is equivalent to $\NP=\coNP$. Indeed $\Th=\mathsf P^{\NP}_{\parallel}$ contains $\coNP$, so placing one last-row complete problem in $\NP$ implies equality. Conversely, equality would give certificates for both answers to each query, making $\Th=\NP$. This observation does not decide either equality or $\mathsf P$ versus $\NP$.
+
+\pagehead{1.1}{Prior work and the contribution}
+\sub{Three questions about one relation}
+The directed graph on the host vertices with arcs $x\reach y$ for distinct $x,y$ is called the closure here. Its ordinary kernels are exactly the kernels in question. Three problems have to be distinguished.
+\begin{enumerate}
+\item \emph{One pair.} Does a specified arc occur in the closure?
+\item \emph{Universality.} For this pattern, does every host have a kernel?
+\item \emph{Instance complexity.} Given a host, does its closure have a kernel?
+\end{enumerate}
+Galeana-Sánchez and Hernández-Cruz [1] state a dichotomy for walks. Their preprint asks the third question for paths in Problem 16. Section 3 uses their subdivision idea and Section 4 retains the forced choice at each vertex. Appendix A explains why we change their edge construction.
+
+Benítez-Bobadilla, Galeana-Sánchez and Hernández-Cruz [8, Theorem 15 and Problem 17] give a conditional answer to the second question. The negative answer for the pattern with all turns except $BG$ yields the preorder row, with loops explicitly required and a single class permitted. Paper III [5] gives this obstruction and the dynamic counterpart, using [7]. We reuse its composition argument, fork and basic port construction. The 13-vertex example in this draft is the same obstruction. Our main additional step here is to turn independent path questions into one kernel decision while preventing different paths from producing different accepting kernels.
+
+\sub{The regular-language criterion}
+For a fixed pattern let $\mathcal L$ consist of its nonempty legal colour words. The pair column of Theorem 1 specialises Bagan, Bonifati and Groz [2, Theorems 3 and 6], as restated for directed graphs in [9, Theorem 2.3 and Definition 2.4]. The deletion test in [9] asks for an exponent $i\ge1$ such that for arbitrary $A,B,X$ and nonempty $U,V$,
+\[
+ AU^iXV^iB\in\mathcal L \quad\Longrightarrow\quad AU^iV^iB\in\mathcal L.
+\]
+Theorem 6 of [2] also permits $i=0$. If deletion works at zero it works at one by absorbing the two powers into the outer words. Without a gap, $i=2$ works. Both letters at the splice are cyclic by repetition. They are linked by a positive walk and hence admit the direct turn. With a gap, the words $L,D,M$ from Section 5 give $L^iMD^i\in\mathcal L$ but $L^iD^i\notin\mathcal L$ for every $i\ge1$.
+
+Thus for acyclic $H$ the query lies in uniform $\mathsf{AC}^0$ on explicit hosts, since word lengths are bounded by $|C|$ and the finite path formulas include distinctness tests. For cyclic $H$ without a gap it is $\mathsf{NL}$-complete. Section 2's constantly many marks fit in logarithmic space and a search branch can be cut off at the state count. A cyclic colour has a loop in this case and can simulate ordinary directed reachability by itself. With a gap the query is $\NP$-complete. Section 5 gives a direct proof tailored to the kernel reduction.
+
+\pagehead{2}{Upper bounds and the role of cycles}
+A walk can revisit a vertex after changing the colour of arrival. Ordinary search on pairs (vertex, last colour) therefore need not find a simple path. The language of permitted colour words is regular, so the general theory of regular simple path queries [2] is relevant. We give a direct test in terms of the pattern and use the same test in the lower bound.
+
+\sub{Marking the exceptional vertices}
+\key{Lemma 2.} When $\gap(H)$ is false, reachability between distinct vertices $s,t$ is polynomial-time decidable for fixed $H$.
+
+\key{Proof.} In any legal walk, a noncyclic colour occurs at most once. Two occurrences would exhibit a positive closed walk in the pattern. In a simple witness, mark both endpoints of each arc of noncyclic colour, and mark $s,t$. If $r$ colours are noncyclic, at most $2r+2$ vertices are marked.
+
+Enumerate all subsets $M$ up to that size containing $s,t$. For each, search for a legal walk from $s$ to $t$ with two rules.
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item Both ends of every noncyclic arc must lie in $M$.
+\item No vertex of $M$ may occur twice.
+\end{enumerate}
+The search stores the current vertex, the previous colour (or a start symbol), and the subset of $M$ already seen. Initially $s$ has been seen. There are $O_H(n^{2r})$ choices of $M$ and at most $n(|C|+1)2^{2r+2}$ states per choice. Only the $r$ noncyclic colours contribute exceptional endpoints. The previous-colour register uses the full palette and start symbol.
+
+A simple witness passes for its choice of marks. Conversely, take a shortest passing walk. If a vertex repeats, it is unmarked and internal. The arrival colour $a$ at the first copy and departure colour $b$ at the second are cyclic by rule 1. The intervening colour sequence gives $ab\in H^+$. Hence $ab\in H$. Delete the closed segment between the copies. The same two rules still hold and the walk is shorter, a contradiction.\done
+
+Thus in this case we can compute all ordered pairs and check any proposed kernel in polynomial time. This gives the $\NP$ upper bound.
+
+\sub{One parallel batch suffices even in the general case}
+\key{Lemma 3.} For every $H$, $\kin$ belongs to $\Th$.
+
+\key{Proof.} Let $T$ be the unknown set of reachable ordered pairs of distinct vertices. For each $0\le k\le n(n-1)$ submit two $\NP$ queries simultaneously.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item Can one exhibit $k$ distinct pairs and one legal simple path for each?
+\item Can one exhibit such a table of $k$ pairs and an ordinary kernel of that table, considered as a digraph on all $n$ vertices?
+\end{itemize}
+All certificates have polynomial size. Take the largest $k$ with a positive first answer. This is $|T|$. Every witnessed table is a subset of $T$, so at this size it equals $T$. Return the second answer at that index. All queries were fixed before any answer arrived.\done
+
+All $2(n(n-1)+1)$ queries can use one tagged oracle language. $A(0)$, the first question for $k=0$, always succeeds. For fixed $k$ both answers persist under arc insertion by reusing the same table. The second answers need not be monotone in $k$. The second query matters. Computing the closure with a batch of queries and then asking for its kernel would use a further adaptive query. This upper bound still works if the pattern is part of the input.
+
+\pagehead{3}{Completing the polynomial-reachability cases}
+If a loop is missing, colour every arc with that colour. The only legal paths are single arcs, giving the ordinary $\NP$-complete kernel problem [3]. For completeness, reduce from 3-SAT by putting opposite arcs between the two literals of each variable. For each clause add a directed triangle with arcs from every vertex to its literals. Each pair selects one literal. A clause triangle is absorbed externally exactly when a literal is selected, and otherwise has no kernel.
+
+Assume now that all loops are present and $\gap(H)$ is false. All colours are cyclic, so $H$ is a preorder. Transitivity permits erasing closed segments, hence path and walk reachability coincide on distinct endpoints. The following proof gives an independent hardness argument for this case.
+
+\sub{Why two classes always work}
+Within a mutual class all turns are possible. For incomparable classes the relation is the union of two monochromatic reachabilities, covered by the finite two-colour theorem [4]. For ordered classes it is $P Q$, the composition of the two reflexive reachability preorders in allowed order. Ignore diagonal pairs. A single class is covered by allowing the other to be empty.
+
+We recall the initial-class argument from Paper III [5, Section 5], following [11, Theorem 2.2]. Choose an initial mutual class $D$ of $Q$ (no incoming relation from outside) and let $U$ consist of all $P$-predecessors of $D$. Every member of $U$ reaches every member of $D$ by $P Q$. The complement is forward closed for $P$, so restriction commutes with composition there. Inductively take a kernel $S$ there, starting with the empty graph. If every member of $D$ reaches $S$, so does all of $U$, by transitivity of $P$. Otherwise add a member $d$ of $D$ missing $S$. Any $sPzQd$ forces $z\in D$ and $s\in U$, impossible for $s\in S$. This proves independence and absorption.
+
+\sub{Three classes supply enough colours}
+Take representatives of three distinct classes, a three-element partial order. If $a<b$ and $a\nleq c$ for the third element, replace every base arc $u\to v$ by $u\ar a x_{uv}\ar b v$ and add $x_{uv}\ar c s$ to a common sink. As in [1, Theorem 11], the sink is forced, intermediates are excluded, and $ba,ac$ are forbidden. Reachability among base vertices is exactly base adjacency. This reduces ordinary kernel existence.
+
+The remaining orders are the antichain and the fork $R<B,R<G$ with $B,G$ incomparable. Indeed, any element below another must now be below both others. Each has a fixed kernel-free host $F$. For the antichain use a directed triangle with different colours. For the fork use the following arcs [5].
+\[
+ x\ar R y\ar R z\ar R x,\quad x\ar B p\ar G r,\quad
+ r\ar B y,\quad r\ar B z,\quad y\ar G q\ar B t\ar G x .
+\]
+Each triangle vertex reaches both $p,q$ and the other two triangle vertices. The remaining rows are $p\to r$, $q\to t$, $r\to y,z$, $t\to x$. Selecting $x$ forces $t$ via omission of $q$. Selecting $y$ or $z$ forces $r$ via omission of $p$. Both are impossible. Omitting the triangle forces $r,t$, excludes $p,q$ and leaves the triangle unabsorbed.
+
+\pagehead{4}{An independent colouring reduction}
+\key{Lemma 4.} Suppose $H$ has two looped colours $G,B$ with neither cross-turn allowed, and a fixed kernel-free host $F$ without parallel arcs. Then $\kin$ is $\NP$-hard, even without parallel arcs.
+
+\key{Proof.} First transform ordinary graph 3-colouring to list 3-colouring on a bipartite graph. Make a left and a right copy of each original vertex with full lists. For each original edge, join the left copy of one endpoint to the right copy of the other. Enforce equality between the two copies $u,v$ of each vertex as follows.
+
+For every ordered pair of distinct labels $i,j$ let $h$ be the third label. Add a private path of length three between $u$ and $v$ with the indicated lists.
+\begin{center}
+\begin{tikzpicture}[every node/.style={font=\small},pt/.style={draw=ink,thick,circle,minimum size=7mm}]
+\foreach \x/\name/\labell in {0/u/L,3/x/R,6/y/L,9/v/R}{
+\node[pt](\name) at (\x,0){$\name$};
+\node[above=3mm,text=ocean] at (\x,0){\sffamily \labell};}
+\draw[thick] (u)--(x) (x)--(y) (y)--(v);
+\node[below=4mm] at (0,0){$\{1,2,3\}$};
+\node[below=4mm] at (3,0){$\{i,h\}$};
+\node[below=4mm] at (6,0){$\{h,j\}$};
+\node[below=4mm] at (9,0){$\{1,2,3\}$};
+\end{tikzpicture}
+\end{center}
+Only $u=i,v=j$ forces both internal vertices to take $h$. Otherwise at least one endpoint permits its adjacent internal vertex to take its private label, after which the other has an available label. The six paths exclude exactly the unequal assignments. All lists have size two or three.
+
+With $n$ original vertices and $m$ edges the list graph has $14n$ vertices and $18n+m$ edges. For each list vertex $v$, create a directed $G$-cycle of ports indexed by its list. A two-element list uses opposite arcs. Give $v$ its own copy of $F$ and add a $G$-arc from every vertex of that copy to every port of $v$. For each bipartite edge, add $B$-arcs from left to right between ports with the same label.
+\begin{center}
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small},port/.style={draw=ink,circle,minimum size=6mm},edge/.style={->,line width=1pt}]
+\node[draw=ink,fill=ink!5,minimum size=9mm](f) at (-2,0){$F_u$};
+\node[draw=ink,fill=ink!5,minimum size=9mm](g) at (8,0){$F_v$};
+\foreach \n/\i/\j/\k in {a/0/0.7/i,b/0/-0.7/h,c/6/0.7/i,d/6/-0.7/j}{
+\node[port](\n) at (\i,\j){$\k$};}
+\foreach \u/\v in {f/a,f/b,g/c,g/d}{\draw[edge,ocean] (\u)--(\v);}
+\foreach \u/\v in {a/b,b/a,c/d,d/c}{\draw[edge,ocean] (\u) to[bend left=18] (\v);}
+\draw[edge,R] (a)--node[above]{$B$}(c);
+\node[text=ocean] at (3,-.7){\sffamily Local arcs have colour $G$};
+\end{tikzpicture}
+\end{center}
+If no port of a cycle is selected, the associated copy of $F$ would need its own kernel. Any path leaving that copy enters by $G$ and cannot continue by $B$. No path returns to the copy. Thus a port is forced. Exactly one is selected by independence, and all of $F$ is excluded. A legal path from one cycle to another must be a single $B$-arc, since the two cross-turns are forbidden and the right side has no outgoing $B$-arcs. Hence precisely the proper list colourings yield kernels. Each selected port absorbs its cycle and its attached copy of $F$.\done
+
+Applying Lemma 4 to the antichain and the fork completes the middle row. The reduction uses the vertex construction idea of [1, Section 4]. Orienting the constraints from left to right prevents two consecutive blue constraints. Appendix A explains the reason for this choice.
+
+\pagehead{5}{Encoding a directed linkage}
+Assume $\gap(H)$. Fix cyclic colours $a,b$ with $ab\in H^+\setminus H$. If any cyclic colour lacks a loop, use that colour for \emph{both} $a$ and $b$. Otherwise both have loops. Fix three colour walks in the pattern.
+\[
+  a,\ell_1,\ldots,\ell_r=a,\qquad
+  b,r_1,\ldots,r_t=b,\qquad
+  a,m_1,\ldots,m_k,b .
+\]
+The first two are positive and take a single turn when the corresponding loop exists. The last is positive with $k\ge1$ since $ab$ is forbidden. Set
+\[
+  L=\ell_1\cdots\ell_r,\qquad
+  D=b\,r_1\cdots r_{t-1},\qquad M=m_1\cdots m_k.
+\]
+Thus $L$ can follow $a$ and ends in $a$. The word $D$ starts in $b$ and can precede $b$. Write $\beta$ for its last letter. When $b$ is looped, $\beta=b$. A word on a drawn edge denotes a directed chain in the host with fresh internal vertices, one arc per letter.
+
+\sub{An input with two prescribed terminal pairs}
+The two labelled routes per arc and the bridge specialise Bagan, Bonifati and Groz [2, Lemma 4, pp.~33--34]. We double the cycle words for private interiors and specify the boundary colours used by the ports.
+
+Use the $\NP$-complete directed two vertex-disjoint paths problem [6]. Let $W$ be a loopless digraph with four distinct terminals $s_1,t_1,s_2,t_2$. Keep a single copy of each vertex. For each arc build two chains with those endpoints and words $LL$ and $DD$. Doubling ensures private interiors even for a single-letter word. Add a single chain $t_1\ar M s_2$. Enter $s_1$ with arrival colour $a$ and leave $t_2$ for a fresh sink $s$ on colour $b$.
+\begin{center}
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small},pt/.style={circle,draw=ink,minimum size=8mm},e/.style={->,thick}]
+\foreach \x/\id/\labell in {0/u/s_1,3/v/t_1,6/w/s_2,9/z/t_2,11/t/s}
+  \node[pt](\id) at (\x,0){$\labell$};
+\draw[e](-1.6,0)--node[above]{$a$}(u);
+\draw[e,ocean] (u)--node[above]{$(LL)^*$}(v);
+\draw[e,R] (v)--node[above]{$M$}(w);
+\draw[e,ocean] (w)--node[above]{$(DD)^*$}(z);
+\draw[e](z)--node[above]{$b$}(t);
+\draw[ink,dashed] (1.5,-.24)--(1.5,-.72)--(7.5,-.72)--(7.5,-.24);
+\node[below,text=ink] at (4.5,-.72){\sffamily The two portions share the same vertex set of $W$.};
+\end{tikzpicture}
+\end{center}
+
+\key{Lemma 5.} A simple legal traversal exists exactly when $W$ admits the requested linkage.
+
+\key{Proof.} An arrival in colour $a$ cannot take a $DD$ chain or the final $b$ exit. An $LL$ chain leaves the arrival colour unchanged. The only way to make the transition is to traverse $M$, which can be used at most once. After that, a return to any $LL$ chain would require a second use of $M$ to finish. This excludes even a legal backward change. Thus the projected portions in $W$ are paths of the prescribed types. Simplicity makes them vertex-disjoint. Conversely, expand the first path with $LL$, use $M$, and expand the second with $DD$. Disjointness and private interiors give simplicity. All joins are legal by construction.\done
+
+Adding a fresh source with one $a$-arc into $s_1$ proves the claimed $\NP$-hardness of pair reachability. A path itself is a polynomial certificate. The remaining task is to make the answers to many such questions control a single kernel.
+
+\pagehead{6}{Making the path answers usable}
+\key{Lemma 5.1 (port reachability).} Let $J$ be a finite loopless digraph on indices. Some indices have private linkage instances $W_i$. Let $q_i$ be their yes-bits, taken as zero elsewhere. We construct a host with a common sink $s$, ports $p_i$, and auxiliary vertices such that
+\[
+ p_i\reach p_j\ \Longleftrightarrow\ ij\in J,\qquad
+ p_i\reach s\ \Longleftrightarrow\ q_i=1,\qquad
+ \text{every auxiliary vertex reaches }s. \tag{1}
+\]
+\key{Proof.} All parts use distinct vertices except at named endpoints. Put $p_i\ar a y_i\ar b s$ at every index. The turn $ab$ is forbidden. We specify a departure vertex $h_i$ for each query. From there use a chain with word $L$ to $s_1$ of its copy of Lemma 5, ending the traversal at the common $s$.
+
+\key{Return arcs.} Every query vertex (including terminals and all fresh internal vertices, excluding $h_i,s$) gets an arc of colour $\beta$ back to $y_i$. It can therefore reach $s$ in two steps. A path from its port cannot use this return because it has already visited $y_i$. This same rule applies to chain interiors specified below.
+
+\sub{L\quad A cyclic colour lacks a loop}
+Here $a=b$ and $aa$ is forbidden. Take $h_i=y_i$. Realise each $ij\in J$ by $p_i\ar a p_j$. A path arriving at a port this way stops there. Every outgoing arc at a port has colour $a$. From $y_i$ after an $a$ arrival the only possible progress is into its query, starting with $L$. This proves (1).
+
+\sub{S\quad Both loops exist and $ba$ is forbidden}
+Take $h_i=y_i$. For each $ij\in J$ add $y_i\ar{Mb}p_j$. Give each interior vertex a return arc to $y_i$. The initial $a$ permits $Mb$, and the final $b$ forbids continuation at $p_j$. Returns would repeat $y_i$. Here $L=a$, so the entry to the query is legal. Again (1) follows.
+
+\sub{R\quad Both loops exist and $ba$ is allowed}
+Take $h_i=d_i$. This generalises the construction of [5, Theorem 2]. Use two new vertices $c_i,d_i$ and add
+\[
+ y_i\ar M c_i,\qquad c_i\ar a p_i,\qquad c_i\ar b d_i,\qquad
+ d_i\ar b y_i,\qquad d_i\ar a c_j\quad(ij\in J).
+\]
+Give every interior vertex of the $M$ chain a return arc to $y_i$. Both $c_i$ and $d_i$ reach $s$ along $b$-arcs. From $p_i$, progress beyond $c_i$ must go to $d_i$ since returning to $p_i$ is impossible. From $d_i$ a query starts legally with $a$, or a wire arrives at $c_j$ in colour $a$. There $b$ is blocked, so one can only take $a$ to $p_j$. A continuation to $y_j$ blocks the sink turn. Its $M$ chain cannot finish because $c_j$ has been visited, and any return repeats $y_j$. Thus no second wire or foreign query is usable. Conversely $aMbaa$ reaches $p_j$ along every wire. This proves (1) in all cases.\done
+
+\pagehead{6.1}{Checking the construction}
+\sub{Entry and exit conditions}
+Each successful query starts at $h_i$, enters $s_1$ in colour $a$, and leaves $t_2$ through $b$. In L and S the entry word $L$ follows $a$. In R we have $L=a$ and it follows $b$. On entering the query, $y_i$ has already occurred. Every return to $y_i$ would violate simplicity. A fresh start inside the query can use that same return followed by $b$ to reach the sink. In L the return colour $\beta$ can differ from $b$, which is essential when $bb$ fails.
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}l X X@{}}\toprule
+Case & Arrival on a wire & Why another wire cannot follow\\\midrule
+L & $a$ at $p_j$ & Every exit has colour $a$ and $aa$ fails.\\
+S & $b$ at $p_j$ & Its only exit has colour $a$ and $ba$ fails.\\
+R & $a$ at $c_j$ & The $b$ exit is blocked. After $p_j,y_j$, finishing $M$ repeats $c_j$ and returning repeats $y_j$.\\\bottomrule
+\end{tabularx}
+\end{center}
+
+\sub{Why suppressing the wire interiors is sound}
+For port-to-port and port-to-sink reachability, an S wire $Mb$ or an R chain $M$ may be represented by its endpoints and first and last colours. Indeed every interior exit other than the forward arc returns to the already used source $y_i$. Hence a successful path traverses the entire word. In reverse, each used step can be expanded independently. Its word is internally legal and the adjacent turns were checked at the two ends. A simple path cannot use a source twice, so the private interiors are all fresh. This argument also handles a one-letter $M$. It applies to the specified endpoints only. Absorption of interior vertices uses their actual return arcs.
+
+Use exactly the finite index set. Retain the sink, ports, $y$ vertices, $c,d$ in R, active query vertices and installed proper suffix positions, including entry interiors. The set is closed under outgoing steps. A chain start is installed by construction, a suffix step shortens it or ends at its endpoint, and a return ends at $y_i$. Inactive copies and dummy vertices cannot be entered. Thus restriction preserves the interface (\code{Extra.retained}).
+
+Remove duplicate source arcs. Even for a source arc $t_1\to s_2$ the chain names are distinct. $LL$ and $M$ each start with an allowed successor of $a$, unlike $DD$. The last letter of $M$ can precede $b$, unlike the last letter of $LL$. Suffix lengths distinguish internal positions.
+
+\sub{Size and the connection to Paper III}
+For $m$ indices, $e$ wires and linkage queries with $n_i$ vertices and $r_i$ arcs, both vertex and arc counts are $O_H(1+m+e+\sum_i(n_i+r_i))$. For the all-but-$BG$ pattern choose $a=B,b=G$ and $M$ the remaining colour. With $J$ a triangle and no queries, R gives $1+4\cdot3=13$ vertices and 21 arcs. The equations require three alternating membership bits around a triangle, impossible. This recovers [5, Theorem 2] and fixes the intended pattern without relying on the overloaded label $F_1$.
+
+\pagehead{7}{From parallel queries to a single kernel}
+\key{Lemma 6.} Kernels of the constructed host correspond bijectively to assignments of bits $k_i$ satisfying
+\[
+ k_i=\neg\left(q_i\lor\bigvee_{ij\in J} k_j\right).\tag{2}
+\]
+\key{Proof.} The sink must be selected and all auxiliaries reach it, hence are excluded. For each port, being selected forbids reaching a selected vertex. Being omitted requires reaching one. Equation (1) now gives (2) with $k_i$ indicating membership of $p_i$. Conversely, select $s$ and precisely the indicated ports. The same equations verify independence and absorption and the sink absorbs all auxiliaries.\done
+
+\sub{The reduction}
+Consider any language in $\Th$. On a given input, compute its polynomial batch of $\NP$ queries. By [6], reduce each to directed linkage with two pairs. The deterministic polynomial-time computation on the answer bits, with the original input fixed, can be unrolled in polynomial time into a polynomial-size acyclic Boolean circuit. For uniformity fix a polynomial clock on the postprocessor for all answer strings. After a polynomial simulation on one tape, write a layer per time step with one cell record per accessible position. A fixed local transition computes each new record. Generate these bounded gates in index order and pad halted configurations. This uses polynomial time even if the answer string is inconsistent. Use NOR gates, with constants supplied by an empty NOR and its negation.
+
+For each query use an index with no outgoing wires, giving $\neg q_i$ by (2), and one more NOR to obtain $q_i$. For every other gate draw wires in $J$ \emph{from the gate to its arguments}. Merge repeated inputs. Acyclicity fixes the bits uniquely, from the inputs up. Let $o$ be the output index.
+
+Add three fresh indices $u,v,w$ with no queries and exactly the outgoing wires $uv,vw,wu,uo$. No existing index points back to them. The equations on this triangle are
+\[
+ k_u=\neg(k_v\lor k_o),\qquad k_v=\neg k_w,\qquad k_w=\neg k_u .
+\]
+If $k_o=0$, three negations cannot close. If $k_o=1$, the unique extension is $(k_u,k_v,k_w)=(0,0,1)$. Thus the host has exactly one kernel on acceptance and none on rejection.
+
+All chain lengths depend only on $H$. The construction is linear in the supplied circuit, wires and linkage instances. It uses no parallel arcs. In particular $LL,DD$ have private interiors, $M$ is nonempty, the four terminals are distinct, and every query has private vertices. The return arcs are distinct from the installed forward arcs. This proves $\Th$-hardness and completes Theorem 1.\done
+
+\sub{A consequence for uniqueness}
+\key{Corollary 7.} If $\gap(H)$ holds, the reduction already proves $\Th$-hardness on instances promised to have at most one kernel. The unrestricted decision problem \emph{does the host have exactly one kernel?} is also $\Th$-complete for these patterns.
+
+For the upper bound in the exact-one problem add a third query for each $k$ in Lemma 3, asking for two distinct kernels on the same witnessed table. At the maximum feasible $k$, require existence and reject multiplicity. The reduction above supplies the lower bound without any randomness. The promise restricts inputs to zero or one kernel. The total exact-one problem also rejects inputs with several kernels. A unique kernel need not have a unique path certificate.
+
+\pagehead{8}{Dynamic paths and small examples}
+In the dynamic rule [7], a step may have a nonempty bundle of parallel colours. At each turn one independently chooses a compatible pair of colours from its two steps. Vertex simplicity is unchanged. This section allows parallel arcs. Without them the ordinary classification already applies.
+
+Replace each bundle by a single symbol. On the nonempty subsets of $C$ form the fixed pattern $\widehat H$ with
+\[
+ A\to B\quad\Longleftrightarrow\quad H\cap(A\times B)\ne\varnothing.
+\]
+This fixed alphabet is motivated by [7, Lemma 1 and Theorem 2], which eliminate parallel arcs iteratively. See [7, Theorem 12] for $H_3/H_4$ and [8, p.~536] for the dynamic two-loop antichain example. Paths agree as vertex sequences in both directions. Each single-symbol arc in an ordinary host without parallel arcs expands back into the corresponding bundle. This is sufficient for hardness since our ordinary reductions use no parallel arcs.
+
+\key{Corollary 8.} Call a bundle \emph{live} if it contains a colour with an incoming turn in $H$ and a colour with an outgoing turn. They may be the same colour. For dynamic kernel existence the cases are as follows.
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}Xl@{}}\toprule
+Condition on $H$ & Decision complexity\\\midrule
+Every turn present, including loops & Always yes\\
+Some live $A,B$ have no turn from $A$ to $B$ & $\Th$-complete\\
+All remaining patterns & $\NP$-complete\\\bottomrule
+\end{tabularx}
+\end{center}
+All three results still hold with \emph{at most two parallel arcs per ordered pair}.
+
+\key{Proof.} Assume first that $C$ is nonempty. A cyclic bundle must be live. Conversely every live bundle goes to and from $C$ in $\widehat H$. Thus the cyclic bundles are exactly the live ones and are mutually reachable. A missing turn between live bundles is precisely $\gap(\widehat H)$. Keeping one incoming and one outgoing witness in each bundle preserves liveness and the missing turn. If $H$ lacks a loop, the corresponding singleton bundle lacks a loop. If $H$ is reflexive but incomplete, a missing turn between singletons has live endpoints. The complete and empty-palette cases are immediate.
+
+To restrict the host itself, keep only singleton and two-element symbols. For live $A,B$ of these sizes take $xy,vu\in H$ with $x\in A$ and $u\in B$. Then $A\to\{y,v\}\to B$. Applying this also from each endpoint to itself preserves cyclicity. Thus a full gap survives, while a restricted gap is still a full gap. Missing loops survive on singletons. Apply Theorem 1 to this restricted alphabet and expand its single-symbol arcs.\done
+
+\sub{What changes between the two rules?}
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}Xll@{}}\toprule
+Pattern & Ordinary & Dynamic\\\midrule
+One colour without a loop & $\NP$-complete & $\NP$-complete\\
+Two loops and only $GB$ off diagonal & Always yes & $\Th$-complete\\
+Three loops, no other turns & $\NP$-complete & $\Th$-complete\\
+Three colours, all turns except $BG$ & $\Th$-complete & $\Th$-complete\\\bottomrule
+\end{tabularx}
+\end{center}
+The second and fourth rows include the dynamic $H_3$ and ordinary $F_1$ studied in Paper III.
+
+\pagehead{9}{Consequences of the reduction}
+\sub{Checking a proposed kernel}
+Let $\mathsf{DP}$ denote the class of intersections of an $\NP$ language and a $\coNP$ language. The following question takes both the host and a proposed vertex set as input.
+
+\key{Proposition 9.} For every fixed pattern with $\gap(H)$, deciding whether a supplied set is a kernel is $\mathsf{DP}$-complete. The reduction always produces a host with exactly one kernel and a proposed set of size two containing a sink.
+
+\key{Proof.} Absorption admits simultaneous polynomial certificates, one legal path for each outsider. A failure of independence also has a polynomial certificate, a legal path between distinct proposed members. This gives the upper bound.
+
+Write an arbitrary language in $\mathsf{DP}$ as $A\cap\overline B$, with $A,B\in\NP$. On input $x$ reduce $x\in A$ and $x\in B$ separately to linkage and install two query ports with no wires. Equation (2) now forces the sink and exactly those ports whose query answers are negative. Every choice of answers has exactly one kernel. The candidate $K=\{s,p_B\}$ passes precisely when $x\in A$ and $x\notin B$.\done
+
+\begin{center}
+\begin{tabular}{@{}c c l l@{}}\toprule
+$A$ & $B$ & Unique kernel & Candidate correct?\\\midrule
+0 & 0 & $\{s,p_A,p_B\}$ & No\\
+0 & 1 & $\{s,p_A\}$ & No\\
+1 & 0 & $\{s,p_B\}$ & Yes\\
+1 & 1 & $\{s\}$ & No\\\bottomrule
+\end{tabular}
+\end{center}
+This example separates the questions operationally. Existence is constant on the image of this reduction. Verifying the specified set there can still encode a positive and a negative answer. The example gives no unconditional separation of complexity classes.
+
+\sub{Thresholds for the number of kernels}
+\key{Corollary 10.} For each fixed $r\ge1$ and fixed pattern with a gap, testing whether the number of kernels is exactly $r$, or at least $r$, is $\Th$-complete. The same statements hold with $r$ supplied in unary.
+
+For the upper bounds adapt Lemma 3, asking for $r$ or $r+1$ pairwise distinct sets on a common witnessed table at each size. The total witness length is polynomial with unary $r$. For hardness take the disjoint union of the zero-or-one output from Section 7 with a bidirected clique on $r$ vertices, coloured arbitrarily from the nonempty palette. Its kernels are precisely the $r$ singletons. Kernel choices on disconnected parts multiply, yielding either zero or $r$. For unary hardness one may fix $r=1$. We make no binary-threshold claim.
+
+\pagehead{10}{When the pattern is part of the input}
+\key{Theorem 11.} Even for a variable pattern that is a single loopless directed path, kernel existence and exact-one are $\Th$-complete, and pair reachability is $\NP$-complete. The hosts need no parallel arcs. The hardness reduction for kernel existence still outputs at most one kernel.
+
+For every \emph{fixed} directed path pattern, the length of a permitted word is bounded by a constant. Thus the pair query has the first complexity in Section 1.1, and the kernel problem for a nonempty such pattern is $\NP$-complete. Allowing the length to grow changes the reduction.
+
+\sub{Encoding the length of a Hamilton path}
+Replace each query in Section 7 by a directed Hamilton path instance with specified distinct start and end [10]. Assume simple loopless source graphs of order $n\ge2$. Passing between these and the usual variant with distinct designated endpoints only requires deleting loops and duplicate arcs. Map trivial exceptional instances to a single directed edge or two isolated vertices with specified endpoints.
+
+Let $N$ be the maximum query order, or 2 if there are no queries. Use the common pattern
+\[
+       0\longrightarrow1\longrightarrow\cdots\longrightarrow 2N+2
+\]
+with no other turns. Give every port wire and each $p_i\to y_i$ colour 0. Give $y_i\to s$ colour $2N+2$. Continuation after a wire would need the forbidden turn $00$, and the two-step route to the sink fails.
+
+\key{A query of order $n$.} Create one copy of each source vertex. Enter the start from $y_i$ with colour 1. For each original arc $u\to v$ and each stage $j$ from 1 to $n-1$, add a fresh vertex $z_{uvj}$ and two arcs
+\[
+ u\ar{2j}z_{uvj}\ar{2j+1}v .
+\]
+Give the designated end an exit to $s$ of colour $2n$. Each copied vertex and each stage vertex has a return to $y_i$ of colour $2N+1$. These returns absorb the auxiliary vertices, but a path arriving from its port cannot use them.
+
+A successful simple path is forced to use stages $1,\ldots,n-1$ in order before taking the exit. It visits $n$ distinct original vertices, so its projection is a Hamilton path with the specified endpoints. Conversely such a path expands by choosing the stages in order. The end colour is local to $n$, so mixed sizes work with the same global pattern.
+
+\sub{Conclusion}
+Each query costs $O(n|E|+n)$ vertices and arcs. With one port and no wires, reaching the sink decides the source question. With the circuit and output triangle the same interface (1) proves the kernel claims. The polynomial upper bounds on certificate size and the parallel batch of Lemma 3 still apply with explicit input patterns.\done
+
+\input{Recolouring.tex}
+
+\pagehead{A}{A check on the earlier construction}
+\key{Scope.} This observation concerns [1], arXiv:1605.09589v1, Section 4, pages 10--13, Lemmas 8 and 9. We have not verified that the journal text uses the same construction. The observation concerns this reduction, and does not refute the walk dichotomy. The label $F_1$ in Figure 1 of [1] denotes the looped antichain, distinct from the pattern called $F_1$ in Paper III.
+
+\sub{An acyclic orientation with a two-step conflict}
+Use $k=3$, the looped three-colour antichain and the directed path $0\to1\to2\to3$ as the chosen acyclic orientation. The underlying path is 3-colourable. At each vertex $v$ make a green directed triangle with ports $p_{v,i}$ for $i=0,1,2$. Give it a disjoint rainbow directed triangle as the kernel-free host and all nine green arcs from that triangle to the ports. For each path edge $uv$ and each label $i$ the preprint adds the following vertices and arcs (indices suppressed on $x,y,z,w$).
+\[
+   x\ar G y\ar B z\ar G w\ar B x,\qquad
+   p_{u,i}\ar B x,\qquad w\ar B p_{v,i}.
+\]
+There are $4\cdot6+9\cdot4=60$ vertices and $4\cdot15+9\cdot6=114$ arcs. The legal walks are monochromatic, so cycles can be erased for distinct endpoints.
+
+Exactly one port is selected per path vertex by the argument for Lemma 4. Suppose $p_{u,i}$ is selected. Then $x$ is omitted. Its only reachable vertex is $y$, so $y$ is selected and $z$ omitted. The only vertex reachable from $z$ is $w$, forcing $w$. In particular $p_{v,i}$ is omitted. If $vt$ is the next edge, there is also the legal blue path
+\begin{center}
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small},pt/.style={draw=ink,rounded corners=3pt,minimum height=8mm,minimum width=18mm}]
+\node[pt,fill=ocean!10](w) at (0,0){$w_{uv,i}$};
+\node[pt](p) at (4,0){$p_{v,i}$};
+\node[pt,fill=R!10](x) at (8,0){$x_{vt,i}$};
+\draw[->,B,very thick] (w)--node[above]{$B$}(p);
+\draw[->,B,very thick] (p)--node[above]{$B$}(x);
+\node[below=1mm,text=ocean] at (w.south){selected};
+\node[below=1mm,text=R] at (x.south){excluded};
+\end{tikzpicture}
+\end{center}
+Hence $x_{vt,i}$ is omitted, forcing $w_{vt,i}$ by the same argument. The label at each vertex is forbidden at every subsequent vertex. Four distinct labels would be required. Thus the prescribed host has no kernel. Already on the first three vertices the proper assignment $(0,1,0)$ cannot extend.
+
+\sub{What survives}
+The vertex construction still forces a choice. Section 4 uses it with bipartite list constraints and no consecutive blue arcs between ports. This also yields a walk reduction for the antichain and fork since the relations are transitive. No uniqueness claim for extensions of the underlying 3-colouring is needed. The Lean proof in \code{Colour.lean} defines the 60-vertex instance and uses monochromatic walks of arbitrary positive length.
+
+\pagehead{A.1}{The exact extension criterion}
+Consider the general construction of [1, Section 4] with an acyclic orientation $D$, $k\ge3$ labels, two incompatible looped colours $G,B$, and a fixed host $F$ without a walk kernel for the pattern. There is a green $k$-cycle of ports per vertex, the same forced-choice attachment, and one alternating square per arc and label. All claims here concern this particular construction. 
+
+\key{Proposition A.1.} A port assignment $f$ extends to a kernel by walks exactly when any two vertices joined by a positive directed path of $D$ have different labels. Equivalently the assignment properly colours the transitive closure. A kernel exists exactly when the longest directed path contains at most $k$ vertices.
+
+\key{Proof.} The attachment forces one port in each block. In each square the only reachable vertex from $x,y,z$ respectively is its immediate successor. The membership bits satisfy $x=\neg y$, $y=\neg z$, $z=\neg w$, forcing two possible states. Write $W(uv,i)=1$ for $\{y,w\}$ and $0$ for $\{x,z\}$. The exact remaining conditions are
+\[
+ W(uv,f(u))=1,\qquad W(uv,f(v))=0,\qquad
+ W(uv,i)\le W(vt,i)\quad (uv,vt\in D).
+\]
+The first two follow from the arcs touching ports. The third follows from the two consecutive blue steps in Appendix A. Conversely each square absorbs its omitted vertices internally. A selected $w$ can threaten only its local $x$, the target port of its label, and the next $x$ vertices through that port. No subsequent green step is permitted. Selected ports only have local green routes and the blue steps to $x$. The displayed constraints exclude all such conflicts, and the selected ports absorb all their omitted block vertices. Thus the conditions suffice.
+
+A selected label propagates along each path and cannot be selected farther along it. Conversely, for an assignment separating comparable vertices, set $W(uv,i)=1$ precisely when $u$ or an ancestor of $u$ carries $i$. All three constraints hold. The number of vertices on a longest path is consequently a lower bound on the necessary number of labels. Labelling each vertex by the maximum number of vertices on a directed path ending there attains this bound. These values can be computed in topological order.\done
+
+\sub{Existence and uniqueness fail separately}
+Take just one oriented edge, $k=3$, with labels $0,1$ on its endpoints. On the 24-vertex host of the antichain construction the first two square states are forced, but label 2 permits either state. Both give kernels for the same port assignment. This refutes the uniqueness sentence in the proof of Lemma 9 of [1]. On three successive vertices the proper assignment $0,1,0$ cannot extend, contradicting Lemma 8 even for the ports alone. The four-vertex example rules out every assignment and contradicts the forward implication of Lemma 9. The reverse implication survives.
+
+\pagehead{B}{What was verified}
+\key{Status.} The archive records the changes and AI-assisted checks. Human review and priority remain open.
+
+\sub{Lean coverage}
+The build checks 152 named theorems in Lean 4.26.0 with warnings as errors. The following modules account for the original 83. Appendix B.1 covers the other 69. The runner audits dependencies against the standard axioms \code{propext}, \code{Classical.choice} and \code{Quot.sound}.
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}lX@{}}\toprule
+Module & Scope\\\midrule
+\code{Paths} & Marking, erasure, and equivalence to simple paths for distinct endpoints without a gap.\\
+\code{Logic} & Maximum table, kernel equations under the interface, ranked gate existence and uniqueness, projection and triangle.\\
+\code{Linkage} & Two-phase traces and disjoint routes after compression.\\
+\code{Chains} & Expansion of linkage words into coloured arcs, compression with freshness, and equivalence for words satisfying the join hypotheses.\\
+\code{Ports} & Reachability at ports in L, S and R with guarded queries and compressed S and R links.\\
+\code{Unified} & Entry word and coloured linkage connected to the port equations in this typed model.\\
+\code{Bundles} & Live bundles and the two-witness test.\\
+\code{Colour} & Ordered list filter and the actual 60-vertex instance of Appendix A for monochromatic walks.\\
+\code{Stronger} & Extension from the square constraints, width-two gap equivalence, triangle and the concrete 13-vertex graph.\\
+\code{Review} & Noncyclic marking budget, exact kernel in the wire-free interface and the two-port candidate test of Proposition 9.\\
+\code{Extra} & Restriction to forward-closed sets retaining sink and ports, and a unique kernel for each solution under the injective interface.\\\bottomrule
+\end{tabularx}
+\end{center}
+\key{Limits.} Lean does not prove the classification end to end. Choosing words from the closure, expanding the guarded S and R links, restricting the typed universe to the finite encoded host, complexity bounds and the reductions as uniform algorithms are written arguments. The full positive and list proofs, passage to dynamic hosts, and derivation of the square constraints from general hosts are also outside this package's formal coverage.
+
+\sub{Finite checks}
+The original suite tests 296 gap patterns through three colours and 1,184 XOR cases. The review includes 159,744 protected rows, 66,067 patterns for the dynamic comparison, all 74 forward graphs on two through four ordered vertices, 8,192 bipartite list cases and 4,096 variable-pattern source graphs. Of 1,184 two-port hosts with unique kernels, 296 match the proposal. New checks include 126,025 preorder pairs, 531,441 table pairs, 320 port tests and a four-label diamond. See the replay log for scope.
+
+\input{Evidence.tex}
+\pagehead{C}{Sources and attribution}
+\sub{Relation to earlier work}
+Section 1.1 credits the pair-reachability classification. The negative examples in Section 6.1 and the positive cases overlap Paper III. The new argument submitted for review centres on encoding a batch of queries while excluding certificate vertices from every kernel. The direct reductions and the separation between checking a supplied set and deciding existence are presented without a priority claim.
+
+The historical observations concern the linked preprint version. We could check journal metadata for [1], but the full published proof was inaccessible. No inference about its precise wording follows from Appendix A.
+
+\sub{References}
+{\small
+[1] H. Galeana-Sánchez and C. Hernández-Cruz. A dichotomy for the kernel by $H$-walks problem in digraphs. \emph{J. Graph Theory} 90 (2019), 213--226. \doi{10.1002/jgt.22389}. Problem numbering and Section 4 here follow \href{https://arxiv.org/abs/1605.09589v1}{arXiv:1605.09589v1}, especially p.~18.
+
+[2] G. Bagan, A. Bonifati and B. Groz. A trichotomy for regular simple path queries on graphs. \emph{J. Comput. Syst. Sci.} 108 (2020), 29--48. \doi{10.1016/j.jcss.2019.08.006}.
+
+[3] V. Chvátal. On the computational complexity of finding a kernel. CRM-300, Université de Montréal, 1973.
+
+[4] B. Sands, N. Sauer and R. Woodrow. On monochromatic paths in edge-coloured digraphs. \emph{J. Combin. Theory Ser. B} 33 (1982), 271--275. \doi{10.1016/0095-8956(82)90047-8}.
+
+[5] zeptjan. Kernels by ordinary and dynamic $H$-paths. Paper III, author manuscript, Sections 2--5, 23 December 2026. A fixed copy accompanies this draft.
+
+[6] S. Fortune, J. Hopcroft and J. Wyllie. The directed subgraph homeomorphism problem. \emph{Theor. Comput. Sci.} 10 (1980), 111--121. \doi{10.1016/0304-3975(80)90009-2}.
+
+[7] G. Benítez-Bobadilla, H. Galeana-Sánchez and C. Hernández-Cruz. Characterization of color patterns by dynamic $H$-paths. \emph{Discrete Appl. Math.} 267 (2019), 41--51. \doi{10.1016/j.dam.2019.04.020}.
+
+[8] G. Benítez-Bobadilla, H. Galeana-Sánchez and C. Hernández-Cruz. Panchromatic patterns by paths. \emph{Discuss. Math. Graph Theory} 44 (2024), 519--537. \doi{10.7151/dmgt.2459}. We use the published numbering. Theorem 15 and Problem 17 correspond to the negative branch of Theorem 19 and to Problem 20 in \href{https://arxiv.org/abs/1903.10031v1}{arXiv:1903.10031v1}.
+
+[9] W. Martens and T. Popp. \href{https://www.theoinf.uni-bayreuth.de/pool/documents/Paper2021-25/Paper2022/rpqs-undirected-graphs.pdf}{The complexity of regular trail and simple path queries on undirected graphs}. Section 2.5.2, pp.~7--8, restates the directed results of [2].
+
+[10] L. Blum. \href{https://www.cs.cmu.edu/~lblum/flac/Handouts_pdf/Lecture18_handouts.pdf}{NP-completeness II}. Carnegie Mellon University, 15-453, Spring 2014. Directed HAMPATH with specified endpoints.
+
+[11] G. Benítez-Bobadilla and H. Galeana-Sánchez. Kernels by paths with a generalized concatenation. \emph{Theor. Comput. Sci.} 1086 (2026). \doi{10.1016/j.tcs.2026.116247}. Cited via [5].
+}
+
+\sub{Contributions}
+The project owner selected the question and research strategy. ChatGPT developed the draft, code and proofs. Separate AI-assisted reviews supplied further arguments, proofs and tests. ChatGPT integrated the revisions. See Appendix C.1 for the sensitivity results and the verification archive for the division of work.
+\input{Context.tex}
+\end{document}
